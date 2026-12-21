@@ -1,0 +1,12 @@
+#!name=Siri AI 新加坡自动分流
+#!desc=引用 Siri AI 自定义远程规则；默认需要先在配置中建立 SGP 自动时延策略组。仅使用现有 SGP 时可在参数中更改策略。
+#!arguments=policy:SGP 自动时延
+#!arguments-desc=填写当前配置中已存在的策略组名称。默认 SGP 自动时延；若未建立测速组，请填 🇸🇬 SGP（手动选择组）。
+
+# Surge 模块不能创建 [Proxy Group]。请在本地链接配置的 [Proxy Group] 段保留原有 #!include 后增加以下一行：
+# SGP 自动时延 = url-test, include-other-group="🇸🇬 SGP", interval=600, timeout=5, tolerance=50
+# timeout=5 为延迟候选阈值；实际测试连接超时由节点或 General 的 test-timeout 决定。
+# 原机场策略组和节点定义保留；不需要 MITM、重写或脚本。
+
+[Rule]
+RULE-SET,https://raw.githubusercontent.com/SOLHK/LoonRules/main/AppleIntelligence-Custom.list,{{{policy}}},update-interval=86400
