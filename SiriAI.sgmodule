@@ -1,5 +1,5 @@
 #!name=Siri AI 新加坡自动分流
-#!desc=引用 Siri AI 自定义远程规则；默认需要先在配置中建立 SGP 自动时延策略组。仅使用现有 SGP 时可在参数中更改策略。
+#!desc=Siri AI 与 Google Gemini 共用新加坡策略；默认需要先在配置中建立 SGP 自动时延策略组。也可在参数中选择已有策略。
 #!arguments=policy:SGP 自动时延
 #!arguments-desc=填写当前配置中已存在的策略组名称。默认 SGP 自动时延；若未建立测速组，请填 🇸🇬 SGP（手动选择组）。
 
@@ -10,3 +10,17 @@
 
 [Rule]
 RULE-SET,https://raw.githubusercontent.com/SOLHK/LoonRules/main/AppleIntelligence-Custom.list,{{{policy}}},update-interval=86400
+
+# Gemini app / web / API; only specific domains, not all Google traffic.
+DOMAIN-SUFFIX,gemini.google.com,{{{policy}}}
+DOMAIN-SUFFIX,gemini.google,{{{policy}}}
+DOMAIN-SUFFIX,gemini.gstatic.com,{{{policy}}}
+DOMAIN-SUFFIX,bard.google.com,{{{policy}}}
+DOMAIN,robinfrontend-pa.googleapis.com,{{{policy}}}
+DOMAIN,webchannel-robinfrontend-pa.googleapis.com,{{{policy}}}
+DOMAIN,geminiweb-pa.googleapis.com,{{{policy}}}
+DOMAIN,geminiweb-pa.clients.google.com,{{{policy}}}
+DOMAIN,geminiweb-pa.clients6.google.com,{{{policy}}}
+DOMAIN,geller-pa.googleapis.com,{{{policy}}}
+DOMAIN,proactivebackend-pa.googleapis.com,{{{policy}}}
+DOMAIN-SUFFIX,generativelanguage.googleapis.com,{{{policy}}}
