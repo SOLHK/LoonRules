@@ -1,8 +1,38 @@
-#!name=酷安信息流去广告
-#!desc=精准过滤酷安信息流 sponsorCard 广告卡片，保留正常帖子；需要开启 MITM。
+#!name=酷安去广告
+#!desc=过滤开屏、首页与信息流广告、搜索热词、个人页推广、帖子详情及评论广告；需要 MITM。
+#!version=2026-12-22-v2
+#!category=去广告
+#!homepage=https://github.com/SOLHK/LoonRules
+# Additional coverage: https://github.com/Yi-r8/Surge/blob/main/sgmodule/Kuan.sgmodule
+# Global ad SDK blocking also affects other apps. Pangle is not included here.
+
+[Rule]
+AND,((DOMAIN-SUFFIX,gdt.qq.com),(PROTOCOL,QUIC)),REJECT-DROP
+DOMAIN-SUFFIX,gdt.qq.com,REJECT-DROP
+AND,((DOMAIN-SUFFIX,gdtimg.com),(PROTOCOL,QUIC)),REJECT-DROP
+DOMAIN-SUFFIX,gdtimg.com,REJECT-DROP
+AND,((DOMAIN-SUFFIX,pgdt.gtimg.cn),(PROTOCOL,QUIC)),REJECT-DROP
+DOMAIN-SUFFIX,pgdt.gtimg.cn,REJECT-DROP
+AND,((DOMAIN-SUFFIX,ad.qq.com),(PROTOCOL,QUIC)),REJECT-DROP
+DOMAIN-SUFFIX,ad.qq.com,REJECT-DROP
+AND,((DOMAIN-SUFFIX,e.qq.com),(PROTOCOL,QUIC)),REJECT-DROP
+DOMAIN-SUFFIX,e.qq.com,REJECT-DROP
+AND,((DOMAIN-SUFFIX,tanx.com),(PROTOCOL,QUIC)),REJECT-DROP
+DOMAIN-SUFFIX,tanx.com,REJECT-DROP
+AND,((DOMAIN-SUFFIX,kuaishouzt.com),(PROTOCOL,QUIC)),REJECT-DROP
+DOMAIN-SUFFIX,kuaishouzt.com,REJECT-DROP
+AND,((DOMAIN-SUFFIX,open.e.kuaishou.com),(PROTOCOL,QUIC)),REJECT-DROP
+DOMAIN-SUFFIX,open.e.kuaishou.com,REJECT-DROP
+AND,((DOMAIN-SUFFIX,kwaiad.com),(PROTOCOL,QUIC)),REJECT-DROP
+DOMAIN-SUFFIX,kwaiad.com,REJECT-DROP
+AND,((DOMAIN-SUFFIX,adkwai.com),(PROTOCOL,QUIC)),REJECT-DROP
+DOMAIN-SUFFIX,adkwai.com,REJECT-DROP
+
+[Map Local]
+(?i)^https://api\.coolapk\.com/v6/search\?(?:[^#]*&)?type=hotSearch(?:&|$) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 
 [Script]
-Coolapk-SponsorCard = type=http-response, pattern=^https:\/\/api\.coolapk\.com\/v6\/page\/dataList(?:\?|$), script-path=https://raw.githubusercontent.com/SOLHK/LoonRules/main/coolapk-feed.js, requires-body=true, max-size=1048576, timeout=5
+Coolapk-SponsorCard = type=http-response, pattern=^https:\/\/api\.coolapk\.com\/v6\/(?:page\/dataList|main\/init|main\/indexV8|account\/loadConfig|feed\/detail|feed\/replyList)(?:\?|$), script-path=https://raw.githubusercontent.com/SOLHK/LoonRules/main/coolapk-feed.js, requires-body=true, max-size=1048576, timeout=5
 
 [MITM]
 hostname = %APPEND% api.coolapk.com
