@@ -1,0 +1,8 @@
+#!name=酷安信息流去广告
+#!desc=精准过滤酷安信息流 sponsorCard 广告卡片，保留正常帖子；需要开启 MITM。
+
+[Script]
+Coolapk-SponsorCard = type=http-response, pattern=^https:\/\/api\.coolapk\.com\/v6\/page\/dataList(?:\?|$), script-path=https://raw.githubusercontent.com/SOLHK/LoonRules/main/coolapk-feed.js, requires-body=true, max-size=1048576, timeout=5
+
+[MITM]
+hostname = %APPEND% api.coolapk.com
