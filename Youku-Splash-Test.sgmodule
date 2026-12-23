@@ -1,0 +1,8 @@
+#!name=优酷开屏广告拦截（测试版）
+#!desc=根据 2026-12-23 请求记录测试拦截两个 ADX 主机；不需要 MITM，不修改已有暂停广告模块。若播放异常可立即关闭。
+#!category=去广告
+#!version=0.1.0
+
+[Rule]
+DOMAIN,adx-open-service.youku.com,REJECT
+DOMAIN,adx-core.youku.com,REJECT
