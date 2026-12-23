@@ -1,9 +1,10 @@
 #!name=酷安去广告
 #!desc=过滤开屏、首页与信息流广告、搜索热词、帖子详情及评论广告；需要 MITM。
-#!version=2026-12-24-v3
+#!version=2026-12-24-v4
 #!category=去广告
 #!homepage=https://github.com/SOLHK/LoonRules
 # Additional coverage: https://github.com/Yi-r8/Surge/blob/main/sgmodule/Kuan.sgmodule
+# Additional Kelee/RuCu6 coverage: https://github.com/Repcz/Tool/blob/X/Surge/Module/Kelee/CoolApk_remove_ads.sgmodule
 # Profile card config is intentionally not rewritten (restore browsing history).
 # Global ad SDK blocking also affects other apps. Pangle is not included here.
 
@@ -33,7 +34,7 @@ DOMAIN-SUFFIX,adkwai.com,REJECT-DROP
 (?i)^https://api\.coolapk\.com/v6/search\?(?:[^#]*&)?type=hotSearch(?:&|$) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 
 [Script]
-Coolapk-SponsorCard = type=http-response, pattern=^https:\/\/api\.coolapk\.com\/v6\/(?:page\/dataList|main\/init|main\/indexV8|feed\/detail|feed\/replyList)(?:\?|$), script-path=https://raw.githubusercontent.com/SOLHK/LoonRules/main/coolapk-feed.js, requires-body=true, max-size=1048576, timeout=5
+Coolapk-SponsorCard = type=http-response, pattern=^https:\/\/api\.coolapk\.com\/v6\/(?:page\/dataList|main\/init|main\/indexV8|main\/dataList|feed\/detail|feed\/replyList)(?:\?|$), script-path=https://raw.githubusercontent.com/SOLHK/LoonRules/main/coolapk-feed.js, requires-body=true, max-size=1048576, timeout=5
 
 [MITM]
 hostname = %APPEND% api.coolapk.com
