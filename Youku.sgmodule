@@ -1,6 +1,11 @@
 #!name=优酷
-#!desc=2026-12-23 HAR 验证：开屏广告位 12（start/rt、start/pre）精准清空；保留暂停广告位 10 处理。
+#!desc=开屏/暂停 HAR 精准净化 + 播放、预览、弹窗、首页、搜索、我的、讨论区、云控和46项独立开关。合并杏九方案，已有接口优先保留精准处理。云控或界面净化未生效时可尝试冷启动两次。
 #!category=去广告
+#!author=SOLHK / 杏九（上游）
+#!homepage=https://github.com/xingjiu29/Youku
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/14/f1/87/14f187ba-ac46-bfea-5b8a-19c36a8ac072/AppIcon-0-0-1x_U007emarketing-0-9-0-85-220.png/512x512bb.jpg
+#!arguments=tabShortDrama:true,tabVip:true,tabFindMovie:true,homeStudyIcon:true,homeFloatBall:true,homePromo:true,sbCoin:true,sbBuy:true,sbGame:true,sPreset:true,sHomeAIIcon:true,sHomeAIBubble:true,sResultAI:true,sDiscover:true,sRankList:true,sFilterMovie:true,sShortVideoTab:true,sRelSearch:true,sRelWorks:false,sRelShortVideo:true,sMoreWorks:true,mineHot:true,minePromo:true,mineVipBenefit:true,mineActivity:true,mineWelfare:true,mineExclusiveRec:true,mineGuessLike:true,vipCoin:true,playFreeFlow:true,playVipBanner:true,playHighlightsTab:true,playDirectCard:true,playBookmark:true,playRoleWall:true,playCloudMerch:true,playMatchGame:true,playClub:true,playStarCard:true,playOtherTabs:true,playBehindScenes:true,playExtraClips:true,playRank:true,playRec:true,cmtNotice:true,cmtTopic:true
+#!arguments-desc=true=隐藏、false=恢复 与 App 内「Youku」开关面板双向同步（以最后修改的一端为准） 修改配置后请重启优酷 App 以确保全部生效
 
 [Rule]
 DOMAIN,adx-open-service.youku.com,REJECT
@@ -14,6 +19,46 @@ DOMAIN,ad-api.adn-plus.com.cn,REJECT
 DOMAIN,sdk.beizi.biz,REJECT
 DOMAIN,sdktmp.hubcloud.com.cn,REJECT
 DOMAIN,hc-ssp.sm.cn,REJECT
+# 补充杏九的广告、IP 及协议/端口规则（来源：xingjiu29/Youku）
+DOMAIN,amdc.m.youku.com,REJECT
+DOMAIN,msgacs.youku.com,REJECT
+IP-CIDR,203.119.169.134/32,REJECT,no-resolve
+IP-CIDR,203.119.169.225/32,REJECT,no-resolve
+IP-CIDR,39.98.22.144/32,REJECT,no-resolve
+IP-CIDR,203.119.191.219/32,REJECT,no-resolve
+IP-CIDR,203.119.169.70/32,REJECT,no-resolve
+IP-CIDR,11.165.222.230/32,REJECT,no-resolve
+IP-CIDR6,2408:4001:f00::19e/128,REJECT,no-resolve
+IP-CIDR6,2408:4001:f10::1f2/128,REJECT,no-resolve
+IP-CIDR6,2408:4001:f10::c6/128,REJECT,no-resolve
+IP-CIDR6,2408:4001:f00::bc/128,REJECT,no-resolve
+IP-CIDR6,2408:4001:f10::fe/128,REJECT,no-resolve
+IP-CIDR,59.82.113.219/32,REJECT,no-resolve
+IP-CIDR,59.82.113.10/32,REJECT,no-resolve
+AND,((PROTOCOL,UDP),(DOMAIN,youku-acs.m.taobao.com)),REJECT
+AND,((PROTOCOL,UDP),(DOMAIN,acs.youku.com)),REJECT
+AND,((PROTOCOL,UDP),(DOMAIN,acs.youkuplay.com)),REJECT
+AND,((DEST-PORT,80),(DOMAIN,youku-acs.m.taobao.com)),REJECT
+AND,((DEST-PORT,80),(DOMAIN,acs.youku.com)),REJECT
+AND,((DEST-PORT,80),(DOMAIN,acs.youkuplay.com)),REJECT
+DOMAIN,ykad-data.youku.com,REJECT
+DOMAIN,youku-dsp-cdn.youku.com,REJECT
+DOMAIN,youku-crm-product.youku.com,REJECT
+DOMAIN-SUFFIX,atm.youku.com,REJECT
+DOMAIN-SUFFIX,innoads.cn,REJECT
+DOMAIN-SUFFIX,yunxish.com,REJECT
+DOMAIN,cpc-service-square.iggrowth.cn,REJECT
+DOMAIN,cap-rta-toc.wldmarket.com,REJECT
+DOMAIN,v2.reachmax.cn,REJECT
+DOMAIN,tk2.vlion.cn,REJECT
+DOMAIN,sdk-log.partner.sm.cn,REJECT
+DOMAIN,impdsp.meituan.com,REJECT
+DOMAIN,clickdsp.meituan.com,REJECT
+DOMAIN,t-dsp.pinduoduo.com,REJECT
+DOMAIN,origin-api.vryfh.top,REJECT
+DOMAIN,rcv.aiclk.com,REJECT
+DOMAIN,yktd.m.cn.miaozhen.com,REJECT
+DOMAIN,pyk.in-neo.cn,REJECT
 
 [Map Local]
 # Retain existing adcache handling; startup JSON is processed below.
@@ -28,5 +73,21 @@ DOMAIN,hc-ssp.sm.cn,REJECT
 http-response-jq ^https://yk-ssp\.ad\.youku\.com(?::443)?/uts/v1/post/start/(?:rt|pre)/?(?:\?[^#]*)?$ 'if type=="object" then (if (.seats|type)=="array" then .seats |= map(if type=="object" and ((.ad_point|tostring)=="12") then .bids=[] | if has("cpd_num") then .cpd_num=0 else . end else . end) else . end) | (if (.sdk_bid|type)=="object" and ((.sdk_bid.ad_point|tostring)=="12") then .sdk_bid |= (.sdk_dsp=[] | .filter_ad=true) else . end) else empty end'
 http-response-jq ^https://yk-ssp\.ad\.youku\.com(?::443)?/uts/v1/post/video(?:\?[^#]*)?$ 'def pause_bid: if type=="object" and (.template|type)=="object" then .template.name as $name | $name=="full_pause_video" or $name=="full_pause_img" else false end; def prune: if type=="object" and .ad_point=="10" and (.bids|type)=="array" then .bids as $before | .bids |= map(select(pause_bid|not)) | if .bids==[] and $before!=[] then empty else . end else . end; if type=="object" and (.seats|type)=="array" then [.seats[]|prune] as $left | if $left==.seats then empty else .seats=$left | if (.sdk_bid|type)=="object" and .sdk_bid.ad_point=="10" and all(.seats[]; if type=="object" then .ad_point!="10" else false end) then del(.sdk_bid) else . end end else empty end'
 
+[Script]
+# 开屏/暂停已抓包接口与 adcache 由原规则处理，其余由杏九脚本处理。
+优酷开关面板 = type=http-request, pattern=^https:\/\/activity\.youku\.com\/youku-clean-settings, script-path=https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.js, argument="tabShortDrama={{{tabShortDrama}}}&tabVip={{{tabVip}}}&tabFindMovie={{{tabFindMovie}}}&homeStudyIcon={{{homeStudyIcon}}}&homeFloatBall={{{homeFloatBall}}}&homePromo={{{homePromo}}}&sbCoin={{{sbCoin}}}&sbBuy={{{sbBuy}}}&sbGame={{{sbGame}}}&sPreset={{{sPreset}}}&sHomeAIIcon={{{sHomeAIIcon}}}&sHomeAIBubble={{{sHomeAIBubble}}}&sResultAI={{{sResultAI}}}&sDiscover={{{sDiscover}}}&sRankList={{{sRankList}}}&sFilterMovie={{{sFilterMovie}}}&sShortVideoTab={{{sShortVideoTab}}}&sRelSearch={{{sRelSearch}}}&sRelWorks={{{sRelWorks}}}&sRelShortVideo={{{sRelShortVideo}}}&sMoreWorks={{{sMoreWorks}}}&mineHot={{{mineHot}}}&minePromo={{{minePromo}}}&mineVipBenefit={{{mineVipBenefit}}}&mineActivity={{{mineActivity}}}&mineWelfare={{{mineWelfare}}}&mineExclusiveRec={{{mineExclusiveRec}}}&mineGuessLike={{{mineGuessLike}}}&vipCoin={{{vipCoin}}}&playFreeFlow={{{playFreeFlow}}}&playVipBanner={{{playVipBanner}}}&playHighlightsTab={{{playHighlightsTab}}}&playDirectCard={{{playDirectCard}}}&playBookmark={{{playBookmark}}}&playRoleWall={{{playRoleWall}}}&playCloudMerch={{{playCloudMerch}}}&playMatchGame={{{playMatchGame}}}&playClub={{{playClub}}}&playStarCard={{{playStarCard}}}&playOtherTabs={{{playOtherTabs}}}&playBehindScenes={{{playBehindScenes}}}&playExtraClips={{{playExtraClips}}}&playRank={{{playRank}}}&playRec={{{playRec}}}&cmtNotice={{{cmtNotice}}}&cmtTopic={{{cmtTopic}}}"
+优酷云控本地下发 = type=http-request, pattern=^https?:\/\/dorangesource\.alicdn\.com\/nsyk[a-z]+\.json(\?|$), script-path=https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.js
+优酷去广告 = type=http-request, pattern=^(?!https:\/\/yk-ssp\.ad\.youku\.com\/(?:uts\/v1\/post\/(?:start\/(?:rt|pre)\/?|video)|adcache)(?:\?[^#]*)?$)https?:\/\/yk-ssp\.ad\.youku\.com\/(uts\/v1\/.+|unite|ui|rule|adcache|mhtmlv2|dot\/video|yk\/exp\.json)(\?|$), script-path=https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.js
+优酷弹窗拦截 = type=http-request, pattern=^https?:\/\/(un-acs\.youku\.com|youku-acs\.m\.taobao\.com|acs\.youkuplay\.com|acs\.youku\.com|acs\.m\.taobao\.com)\/gw\/mtop\.youku\.(xspace\.poplayer\.position\.query|xspace\.system\.layer\.query|vip\.vserve\.dialog\.query)\/, script-path=https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.js
+优酷云控索引接管 = type=http-response, pattern=^https?:\/\/dorangesource\.alicdn\.com\/im[a-z0-9]+\.json(\?|$), requires-body=true, max-size=-1, script-path=https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.js
+优酷预览流去广告 = type=http-response, pattern=^https?:\/\/ups\.youku\.com\/ups\/qget\.json(\?|$), requires-body=true, max-size=-1, script-path=https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.js
+优酷去前贴片与内嵌广告 = type=http-response, pattern=^https?:\/\/(un-acs\.youku\.com|youku-acs\.m\.taobao\.com|acs\.youkuplay\.com|acs\.youku\.com|acs\.m\.taobao\.com)\/gw\/(mtop\.youku\.play\.ups\.appinfo\.get|mtop\.youku\.pisp\.scripts\.get)\/, requires-body=true, max-size=-1, script-path=https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.js
+优酷底栏净化 = type=http-response, pattern=^https:\/\/(youku-acs\.m\.taobao\.com|acs\.youkuplay\.com|acs\.youku\.com|acs\.m\.taobao\.com)\/gw\/mtop\.youku\.haidai\.lantern\.appconfig\.get\/, requires-body=true, max-size=-1, script-path=https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.js, argument="tabShortDrama={{{tabShortDrama}}}&tabVip={{{tabVip}}}&tabFindMovie={{{tabFindMovie}}}"
+优酷首页净化 = type=http-response, pattern=^https:\/\/(youku-acs\.m\.taobao\.com|acs\.youkuplay\.com|acs\.youku\.com|acs\.m\.taobao\.com)\/gw\/mtop\.youku\.columbus\.home\.(query|feed|module)\/, requires-body=true, max-size=-1, script-path=https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.js, argument="homeStudyIcon={{{homeStudyIcon}}}&homeFloatBall={{{homeFloatBall}}}&homePromo={{{homePromo}}}"
+优酷我的与侧边栏 = type=http-response, pattern=^https:\/\/(youku-acs\.m\.taobao\.com|acs\.youkuplay\.com|acs\.youku\.com|acs\.m\.taobao\.com)\/gw\/mtop\.youku\.columbus\.uc\.query\/, requires-body=true, max-size=-1, script-path=https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.js, argument="sbCoin={{{sbCoin}}}&sbBuy={{{sbBuy}}}&sbGame={{{sbGame}}}&mineHot={{{mineHot}}}&minePromo={{{minePromo}}}&mineVipBenefit={{{mineVipBenefit}}}&mineActivity={{{mineActivity}}}&mineWelfare={{{mineWelfare}}}&mineExclusiveRec={{{mineExclusiveRec}}}&mineGuessLike={{{mineGuessLike}}}"
+优酷搜索净化 = type=http-response, pattern=^https:\/\/(youku-acs\.m\.taobao\.com|acs\.youkuplay\.com|acs\.youku\.com|acs\.m\.taobao\.com)\/gw\/(mtop\.youku\.soku\.yksearch|mtop\.youku\.soku\.common\.homeaientrance\.gethit|mtop\.relationrecommend\.wirelessrecommend\.recommend)\/, requires-body=true, max-size=-1, script-path=https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.js, argument="sPreset={{{sPreset}}}&sHomeAIIcon={{{sHomeAIIcon}}}&sHomeAIBubble={{{sHomeAIBubble}}}&sResultAI={{{sResultAI}}}&sDiscover={{{sDiscover}}}&sRankList={{{sRankList}}}&sFilterMovie={{{sFilterMovie}}}&sShortVideoTab={{{sShortVideoTab}}}&sRelSearch={{{sRelSearch}}}&sRelWorks={{{sRelWorks}}}&sRelShortVideo={{{sRelShortVideo}}}&sMoreWorks={{{sMoreWorks}}}"
+优酷播放与会员净化 = type=http-response, pattern=^https:\/\/(youku-acs\.m\.taobao\.com|acs\.youkuplay\.com|acs\.youku\.com|acs\.m\.taobao\.com)\/gw\/(mtop\.youku\.xspace\.play\.position\.preload\.query|mtop\.youku\.columbus\.gateway\.new\.execute)\/, requires-body=true, max-size=-1, script-path=https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.js, argument="vipCoin={{{vipCoin}}}&playFreeFlow={{{playFreeFlow}}}&playVipBanner={{{playVipBanner}}}&playHighlightsTab={{{playHighlightsTab}}}&playDirectCard={{{playDirectCard}}}&playBookmark={{{playBookmark}}}&playRoleWall={{{playRoleWall}}}&playCloudMerch={{{playCloudMerch}}}&playMatchGame={{{playMatchGame}}}&playClub={{{playClub}}}&playStarCard={{{playStarCard}}}&playOtherTabs={{{playOtherTabs}}}&playBehindScenes={{{playBehindScenes}}}&playExtraClips={{{playExtraClips}}}&playRank={{{playRank}}}&playRec={{{playRec}}}"
+优酷讨论区净化 = type=http-response, pattern=^https:\/\/(youku-acs\.m\.taobao\.com|acs\.youkuplay\.com|acs\.youku\.com|acs\.m\.taobao\.com)\/gw\/mtop\.youku\.columbus\.ycp\.query\/, requires-body=true, max-size=-1, script-path=https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.js, argument="cmtNotice={{{cmtNotice}}}&cmtTopic={{{cmtTopic}}}"
+
 [MITM]
-hostname = %APPEND% yk-ssp.ad.youku.com, iyes.youku.com, apiv4-iyes.youku.com
+hostname = %APPEND% yk-ssp.ad.youku.com, iyes.youku.com, apiv4-iyes.youku.com, ups.youku.com, un-acs.youku.com, youku-acs.m.taobao.com, acs.youkuplay.com, acs.youku.com, acs.m.taobao.com, dorangesource.alicdn.com, activity.youku.com
