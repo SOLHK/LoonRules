@@ -1,5 +1,5 @@
 #!name=优酷
-#!desc=暂停广告位 10 精确处理；开屏候选接口及第三方广告 SDK；新增 WebP 素材路径测试规则。
+#!desc=临时抓包：恢复 start/pre 原始响应以定位开屏广告；保留暂停广告与其他拦截。
 #!category=去广告
 
 [Rule]
@@ -18,8 +18,8 @@ DOMAIN,sdktmp.hubcloud.com.cn,REJECT
 DOMAIN,hc-ssp.sm.cn,REJECT
 
 [Map Local]
-# Observed at 19:35:55; exact paths, preserve video endpoint.
-^https://yk-ssp\.ad\.youku\.com(?::443)?/(?:uts/v1/post/start/pre|adcache)/?(?:\?[^#]*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# Diagnostic capture: preserve the original start/pre response.
+^https://yk-ssp\.ad\.youku\.com(?::443)?/adcache/?(?:\?[^#]*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [URL Rewrite]
 # Legacy Youku startup endpoint and matching current API hostname; do not block the entire host.
