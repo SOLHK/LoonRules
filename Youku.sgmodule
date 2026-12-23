@@ -1,10 +1,11 @@
 #!name=优酷
-#!desc=保留广告位 10 的暂停广告处理，补充两个开屏广告候选主机的精确拦截。
+#!desc=保留广告位 10 的暂停广告处理，补充三个广告候选主机的精确拦截。
 #!category=去广告
 
 [Rule]
 DOMAIN,adx-open-service.youku.com,REJECT
 DOMAIN,adx-core.youku.com,REJECT
+DOMAIN,cad.youku.com,REJECT
 
 [Body Rewrite]
 http-response-jq ^https://yk-ssp\.ad\.youku\.com(?::443)?/uts/v1/post/video(?:\?[^#]*)?$ 'def pause_bid: if type=="object" and (.template|type)=="object" then .template.name as $name | $name=="full_pause_video" or $name=="full_pause_img" else false end; def prune: if type=="object" and .ad_point=="10" and (.bids|type)=="array" then .bids as $before | .bids |= map(select(pause_bid|not)) | if .bids==[] and $before!=[] then empty else . end else . end; if type=="object" and (.seats|type)=="array" then [.seats[]|prune] as $left | if $left==.seats then empty else .seats=$left | if (.sdk_bid|type)=="object" and .sdk_bid.ad_point=="10" and all(.seats[]; if type=="object" then .ad_point!="10" else false end) then del(.sdk_bid) else . end end else empty end'
