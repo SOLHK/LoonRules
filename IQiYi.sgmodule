@@ -1,6 +1,9 @@
 #!name=爱奇艺
-#!desc=临时原始响应抓包版：仅保留相关 MitM 主机名，不执行拦截或重写。抓包后恢复。
+#!desc=依据 2026-12-23 原始 HAR 精准移除首页焦点轮播中的 Cupid 广告卡片，保留正常推荐和播放。
 #!category=去广告
 
+[Body Rewrite]
+http-response-jq ^https://cards\.iqiyi\.com(?::443)?/views_home/3\.0/qy_home(?:\?[^#]*)?$ 'def ad: if type=="object" then ((.statistics.is_cupid|tostring)=="1" and ((.other.adZoneId // .statistics.zone_id // "")|tostring|length)>0) else false end; if type=="object" and (.cards|type)=="array" then .cards |= map(if type=="object" and .alias_name=="focus" and .card_class=="card_r1_cN_focus" and (.blocks|type)=="array" then .blocks as $old | .blocks |= map(select(ad|not)) | if .blocks!=$old then .total_num=(.blocks|length) else . end else . end) else . end'
+
 [MITM]
-hostname = %APPEND% t7z.cupid.iqiyi.com, cards.iqiyi.com, access.if.iqiyi.com
+hostname = %APPEND% cards.iqiyi.com
