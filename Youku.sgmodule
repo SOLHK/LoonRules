@@ -1,10 +1,8 @@
 #!name=优酷
-#!desc=临时抓包：恢复 start/pre 原始响应以定位开屏广告；保留暂停广告与其他拦截。
+#!desc=2026-12-23 HAR 验证：开屏广告位 12（start/rt、start/pre）精准清空；保留暂停广告位 10 处理。
 #!category=去广告
 
 [Rule]
-# Observed HTTP Host on direct-IP image request #10253, 2026-12-23.
-URL-REGEX,^https?://liangcang-material\.alicdn\.com(?::(?:80|443))?/prod/upload/[^/?#]+\.webp(?:\?[^#]*)?$,REJECT-TINYGIF,extended-matching
 DOMAIN,adx-open-service.youku.com,REJECT
 DOMAIN,adx-core.youku.com,REJECT
 DOMAIN,cad.youku.com,REJECT
@@ -18,7 +16,7 @@ DOMAIN,sdktmp.hubcloud.com.cn,REJECT
 DOMAIN,hc-ssp.sm.cn,REJECT
 
 [Map Local]
-# Diagnostic capture: preserve the original start/pre response.
+# Retain existing adcache handling; startup JSON is processed below.
 ^https://yk-ssp\.ad\.youku\.com(?::443)?/adcache/?(?:\?[^#]*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [URL Rewrite]
@@ -26,6 +24,8 @@ DOMAIN,hc-ssp.sm.cn,REJECT
 ^https?://(?:apiv4-)?iyes\.youku\.com(?::443)?/uts/v[0-9]+/(?:start|post/start)(?:/|\?|$) _ reject
 
 [Body Rewrite]
+# HAR-confirmed startup responses: ad point 12, keep response envelope and other placements.
+http-response-jq ^https://yk-ssp\.ad\.youku\.com(?::443)?/uts/v1/post/start/(?:rt|pre)/?(?:\?[^#]*)?$ 'if type=="object" then (if (.seats|type)=="array" then .seats |= map(if type=="object" and ((.ad_point|tostring)=="12") then .bids=[] | if has("cpd_num") then .cpd_num=0 else . end else . end) else . end) | (if (.sdk_bid|type)=="object" and ((.sdk_bid.ad_point|tostring)=="12") then .sdk_bid |= (.sdk_dsp=[] | .filter_ad=true) else . end) else empty end'
 http-response-jq ^https://yk-ssp\.ad\.youku\.com(?::443)?/uts/v1/post/video(?:\?[^#]*)?$ 'def pause_bid: if type=="object" and (.template|type)=="object" then .template.name as $name | $name=="full_pause_video" or $name=="full_pause_img" else false end; def prune: if type=="object" and .ad_point=="10" and (.bids|type)=="array" then .bids as $before | .bids |= map(select(pause_bid|not)) | if .bids==[] and $before!=[] then empty else . end else . end; if type=="object" and (.seats|type)=="array" then [.seats[]|prune] as $left | if $left==.seats then empty else .seats=$left | if (.sdk_bid|type)=="object" and .sdk_bid.ad_point=="10" and all(.seats[]; if type=="object" then .ad_point!="10" else false end) then del(.sdk_bid) else . end end else empty end'
 
 [MITM]
