@@ -1,11 +1,13 @@
 #!name=爱奇艺
-#!desc=2026-12-23 首页轮播排查：保留具体素材拦截；新增首页卡片接口 MitM 捕获，不拦截正常视频。
+#!desc=2026-12-23 四份 HAR：测试拦截含 focus、roll、spotlight 的两组广告请求；保留播放器 mixer 请求及具体素材规则。
 #!category=去广告
 
 [Rule]
+# Four HARs: two verified advertising batches; leave other mixer queries untouched.
+URL-REGEX,^https://t7z\.cupid\.iqiyi\.com(?::443)?/mixer\?(?:[^#]*&)?azt=(?:600(?:%7[cC]|\|)652|652(?:%7[cC]|\|)600|(?:604|401|599|634|642|635|693|647)(?:(?:%7[cC]|\|)(?:604|401|599|634|642|635|693|647)){7})(?:&[^#]*)?$,REJECT
 URL-REGEX,^http://(?:[A-Za-z0-9-]+\.)+iqiyi\.com(?::80)?/videos/other/20261211/(?:72/2e/a3c035f6d7fc4d2377aabe4dc81ccd59|99/e0/23b0ce733ad3b088f37509697969e0ce)\.mp4(?:\?[^#]*)?$,REJECT,extended-matching
 # Second observed homepage ad candidate (three requests in 20:14 capture).
 URL-REGEX,^http://(?:[A-Za-z0-9-]+\.)+iqiyi\.com(?::80)?/videos/other/20261220/0f/14/aa6e715977a26a15f66d1a8e4babe7c9\.mp4(?:\?[^#]*)?$,REJECT,extended-matching
 
 [MITM]
-hostname = %APPEND% cards.iqiyi.com, access.if.iqiyi.com
+hostname = %APPEND% t7z.cupid.iqiyi.com, cards.iqiyi.com, access.if.iqiyi.com
