@@ -1,8 +1,10 @@
 #!name=优酷
-#!desc=暂停广告位 10 精确处理；拦截开屏候选接口及抓包发现的第三方广告 SDK。
+#!desc=暂停广告位 10 精确处理；开屏候选接口及第三方广告 SDK；新增 WebP 素材路径测试规则。
 #!category=去广告
 
 [Rule]
+# Observed HTTP Host on direct-IP image request #10253, 2026-12-23.
+URL-REGEX,^https?://liangcang-material\.alicdn\.com(?::(?:80|443))?/prod/upload/[^/?#]+\.webp(?:\?[^#]*)?$,REJECT-TINYGIF,extended-matching
 DOMAIN,adx-open-service.youku.com,REJECT
 DOMAIN,adx-core.youku.com,REJECT
 DOMAIN,cad.youku.com,REJECT
