@@ -1,8 +1,11 @@
 #!name=爱奇艺
-#!desc=2026-12-23 HAR 驱动：仅拦截两次首页轮播广告抓包中的三条具体 MP4 素材路径及调度请求。
+#!desc=2026-12-23 首页轮播排查：保留具体素材拦截；新增首页卡片接口 MitM 捕获，不拦截正常视频。
 #!category=去广告
 
 [Rule]
 URL-REGEX,^http://(?:[A-Za-z0-9-]+\.)+iqiyi\.com(?::80)?/videos/other/20261211/(?:72/2e/a3c035f6d7fc4d2377aabe4dc81ccd59|99/e0/23b0ce733ad3b088f37509697969e0ce)\.mp4(?:\?[^#]*)?$,REJECT,extended-matching
 # Second observed homepage ad candidate (three requests in 20:14 capture).
 URL-REGEX,^http://(?:[A-Za-z0-9-]+\.)+iqiyi\.com(?::80)?/videos/other/20261220/0f/14/aa6e715977a26a15f66d1a8e4babe7c9\.mp4(?:\?[^#]*)?$,REJECT,extended-matching
+
+[MITM]
+hostname = %APPEND% cards.iqiyi.com, access.if.iqiyi.com
