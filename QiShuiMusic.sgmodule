@@ -1,31 +1,32 @@
 #!name=汽水音乐去广告
 #!desc=拦截汽水音乐广告请求并精简个人页、卡片及搜索推广；兼容旧版音乐流。需 MITM，Surge iOS 5.14.0+。
-#!version=2026-12-22-v1
+#!version=2026-12-23-v2
 #!category=去广告
 #!homepage=https://github.com/SOLHK/LoonRules
 # API reference: ddgksf2013 / Rewrite / AdBlock / QiShuiMusicAds.conf (V1.0.6, 2025-09-26)
 # https://github.com/ddgksf2013/Rewrite/blob/master/AdBlock/QiShuiMusicAds.conf
 # 2026-12-22: static compatibility update; latest iOS app capture still required.
-# Only the two known app API hosts are intercepted; shared ByteDance HTTPDNS is intentionally excluded.
+# The existing API hosts plus api3-lq.qishui.com (observed on-device 2026-12-23) are intercepted; shared ByteDance HTTPDNS and conf3-lq are intentionally excluded.
+# Candidate compatibility update: new host observed, ad endpoint paths not yet confirmed.
 
 [Map Local]
 # Dedicated ad endpoint families; return an empty JSON object with HTTP 200.
-^https://(?:api\.qishui\.com|beta-luna\.douyin\.com)/luna/(?:media_ads|ads)(?:/[^?#]*)?(?:[?#]|$) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://(?:api\.qishui\.com|beta-luna\.douyin\.com|api3-lq\.qishui\.com)/luna/(?:media_ads|ads)(?:/[^?#]*)?(?:[?#]|$) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 # Commerce pop-up entry only; do not intercept its unknown subpaths (e.g. payment).
-^https://(?:api\.qishui\.com|beta-luna\.douyin\.com)/luna/commerce/?(?:[?#]|$) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+^https://(?:api\.qishui\.com|beta-luna\.douyin\.com|api3-lq\.qishui\.com)/luna/commerce/?(?:[?#]|$) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 # Optional non-ad cleanup: enable only after verifying location and tag recommendations are not needed.
-# ^https://(?:api\.qishui\.com|beta-luna\.douyin\.com)/location/info/?(?:[?#]|$) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
-# ^https://(?:api\.qishui\.com|beta-luna\.douyin\.com)/luna/hashtag/recommend/?(?:[?#]|$) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+# ^https://(?:api\.qishui\.com|beta-luna\.douyin\.com|api3-lq\.qishui\.com)/location/info/?(?:[?#]|$) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
+# ^https://(?:api\.qishui\.com|beta-luna\.douyin\.com|api3-lq\.qishui\.com)/luna/hashtag/recommend/?(?:[?#]|$) data-type=text data="{}" status-code=200 header="Content-Type: application/json"
 
 [Body Rewrite]
 # Remove specific presentation fields without replacing the entire response.
-http-response-jq ^https://(?:api\.qishui\.com|beta-luna\.douyin\.com)/luna/me/?(?:[?#]|$) 'if type == "object" then del(.reward_ad_banner) else . end'
-http-response-jq ^https://(?:api\.qishui\.com|beta-luna\.douyin\.com)/luna/card/?(?:[?#]|$) 'if type == "object" then del(.preview_guide) else . end'
-http-response-jq ^https://(?:api\.qishui\.com|beta-luna\.douyin\.com)/luna/search-block/?(?:[?#]|$) 'if type == "object" then del(.search_chart_block) else . end'
-http-response-jq ^https://(?:api\.qishui\.com|beta-luna\.douyin\.com)/luna/activities/?(?:[?#]|$) 'if type == "object" then del(.activity_map) else . end'
+http-response-jq ^https://(?:api\.qishui\.com|beta-luna\.douyin\.com|api3-lq\.qishui\.com)/luna/me/?(?:[?#]|$) 'if type == "object" then del(.reward_ad_banner) else . end'
+http-response-jq ^https://(?:api\.qishui\.com|beta-luna\.douyin\.com|api3-lq\.qishui\.com)/luna/card/?(?:[?#]|$) 'if type == "object" then del(.preview_guide) else . end'
+http-response-jq ^https://(?:api\.qishui\.com|beta-luna\.douyin\.com|api3-lq\.qishui\.com)/luna/search-block/?(?:[?#]|$) 'if type == "object" then del(.search_chart_block) else . end'
+http-response-jq ^https://(?:api\.qishui\.com|beta-luna\.douyin\.com|api3-lq\.qishui\.com)/luna/activities/?(?:[?#]|$) 'if type == "object" then del(.activity_map) else . end'
 # Legacy song-tab: public 2026 reports indicate possible retirement. Never return a newly empty feed.
 # Only filter when at least one recognized track exists and every item has a string type.
-http-response-jq ^https://(?:api\.qishui\.com|beta-luna\.douyin\.com)/luna/feed/song-tab/?(?:[?#]|$) 'if type == "object" and (.items | type == "array") then if all(.items[]; type == "object" and (.type | type == "string")) and any(.items[]; .type == "track") then .items |= map(select(.type == "track")) else . end else . end'
+http-response-jq ^https://(?:api\.qishui\.com|beta-luna\.douyin\.com|api3-lq\.qishui\.com)/luna/feed/song-tab/?(?:[?#]|$) 'if type == "object" and (.items | type == "array") then if all(.items[]; type == "object" and (.type | type == "string")) and any(.items[]; .type == "track") then .items |= map(select(.type == "track")) else . end else . end'
 
 [MITM]
-hostname = %APPEND% api.qishui.com, beta-luna.douyin.com
+hostname = %APPEND% api.qishui.com, beta-luna.douyin.com, api3-lq.qishui.com
