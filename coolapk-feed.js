@@ -4,6 +4,9 @@
 // (Kuan.sgmodule, 2026-11-19-v8) and its credited upstream projects.
 // Additional rules require device-level regression testing.
 // 2026-12-24: leave my_page_card_config untouched, matching Kelee; normal history links are not ads.
+// Additional filters adapted from RuCu6 / Kelee via Repcz:
+// https://github.com/Repcz/Tool/blob/X/Surge/Module/Kelee/CoolApk_remove_ads.sgmodule
+// https://kelee.one/Tool/Loon/Lpx/CoolApk_remove_ads.lpx (personal non-commercial use).
 (function () {
     var result = {};
     var changes = 0;
@@ -44,7 +47,7 @@
     try {
         if ($response.status === 200 && typeof $response.body === "string" && $response.body) {
             var payload = JSON.parse($response.body);
-            var match = /^https:\/\/api\.coolapk\.com\/v6\/(main\/init|main\/indexV8|page\/dataList|feed\/detail|feed\/replyList)(?:\?([^#]*))?(?:#.*)?$/.exec($request.url);
+            var match = /^https:\/\/api\.coolapk\.com\/v6\/(main\/init|main\/indexV8|main\/dataList|page\/dataList|feed\/detail|feed\/replyList)(?:\?([^#]*))?(?:#.*)?$/.exec($request.url);
             if (record(payload) && match) {
                 var route = match[1];
                 if (route === "main/init") {
@@ -60,24 +63,31 @@
                         });
                     }
                     filter(payload, "data", function (item) {
-                        return knownId(item, ["944","945","24455","36839","1635"]) ||
+                        return knownId(item, ["944","945","24455","36839","1635","6390"]) ||
                             matchesTitle(item, "关注");
                     }, function (item) {
                         filter(item, "entities", function (child) {
                             return knownId(child, ["1635","2261","1633","413","417","1754","1966","2274","1170","1175","1190","2258"]) ||
-                                matchesTitle(child, "关注");
+                                matchesTitle(child, "关注") ||
+                                (knownId(item, ["20131"]) && matchesTitle(child, "酷品"));
                         });
                     });
                 } else if (route === "main/indexV8") {
                     filter(payload, "data", function (item) {
-                        return sponsor(item) || knownId(item, ["32557","29349","28621"]) ||
+                        return sponsor(item) || knownId(item, ["32557","29349","28621","8639","33006"]) ||
                             (record(item) && typeof item.title === "string" && /值得买|红包/.test(item.title));
+                    });
+                } else if (route === "main/dataList") {
+                    filter(payload, "data", function (item) {
+                        return sponsor(item) || matchesTitle(item, "精选配件");
                     });
                 } else if (route === "page/dataList") {
                     filter(payload, "data", function (item) {
                         // Keep original confirmed sponsorCard match; also cover upstream ads.
                         return sponsor(item) ||
                             matchesTitle(item, "话题热议") ||
+                            matchesTitle(item, "酷安热搜") ||
+                            (record(item) && item.entityTemplate === "imageScaleCard") ||
                             knownId(item, ["36104","24309","12889","21063","35730","35846","28374","28375","27332","20090","28773","29343","21106"]);
                     }, function (item) {
                         filter(item, "entities", function (child) {
