@@ -3,6 +3,7 @@
 // Additional endpoint coverage and ad identifiers informed by Yi-r8/Surge
 // (Kuan.sgmodule, 2026-11-19-v8) and its credited upstream projects.
 // Additional rules require device-level regression testing.
+// 2026-12-24: leave my_page_card_config untouched, matching Kelee; normal history links are not ads.
 (function () {
     var result = {};
     var changes = 0;
@@ -33,9 +34,6 @@
     function matchesTitle(item, title) {
         return record(item) && item.title === title;
     }
-    function textLink(item) {
-        return record(item) && item.entityType === "textLink";
-    }
     function noId(item) {
         return !record(item) || item.id == null;
     }
@@ -46,7 +44,7 @@
     try {
         if ($response.status === 200 && typeof $response.body === "string" && $response.body) {
             var payload = JSON.parse($response.body);
-            var match = /^https:\/\/api\.coolapk\.com\/v6\/(main\/init|main\/indexV8|page\/dataList|account\/loadConfig|feed\/detail|feed\/replyList)(?:\?([^#]*))?(?:#.*)?$/.exec($request.url);
+            var match = /^https:\/\/api\.coolapk\.com\/v6\/(main\/init|main\/indexV8|page\/dataList|feed\/detail|feed\/replyList)(?:\?([^#]*))?(?:#.*)?$/.exec($request.url);
             if (record(payload) && match) {
                 var route = match[1];
                 if (route === "main/init") {
@@ -85,13 +83,6 @@
                         filter(item, "entities", function (child) {
                             return sponsor(child) || matchesTitle(child, "睡个好觉需要什么？");
                         });
-                    });
-                } else if (route === "account/loadConfig" &&
-                    /(?:^|&)key=my_page_card_config(?:&|$)/.test(match[2] || "")) {
-                    filter(payload, "data", function (item) {
-                        return textLink(item) || knownId(item, ["1001","1003","1004","1005"]);
-                    }, function (item) {
-                        filter(item, "entities", textLink);
                     });
                 } else if (route === "feed/detail" && record(payload.data)) {
                     ["include_goods", "include_goods_ids", "detailSponsorCard"].forEach(function (key) {
