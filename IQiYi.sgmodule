@@ -1,0 +1,6 @@
+#!name=爱奇艺
+#!desc=2026-12-23 HAR 驱动：首页顶部轮播广告已确认素材及同一 TVID 的媒体变体；仅拦截明确的两个 HTTP MP4 资源及其调度请求。
+#!category=去广告
+
+[Rule]
+URL-REGEX,^http://(?:[A-Za-z0-9-]+\.)+iqiyi\.com(?::80)?/videos/other/20261211/(?:72/2e/a3c035f6d7fc4d2377aabe4dc81ccd59|99/e0/23b0ce733ad3b088f37509697969e0ce)\.mp4(?:\?[^#]*)?$,REJECT,extended-matching
