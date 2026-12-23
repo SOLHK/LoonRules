@@ -1,0 +1,43 @@
+#!name=Siri AI 新加坡分流（SGP 新版）
+#!desc=适配 Sukka-Flower 的 SGP 自动测速策略组，内置 Siri AI、Apple Intelligence / Private Relay 和 Gemini 规则；无需参数、MITM 或脚本。
+# 适用于 [Proxy Group] 中具有 SGP 的配置。
+# 兼容旧自定义域名范围；Apple 地图、App Store 及 Private Relay 的部分域名也可能受影响。
+[Rule]
+# Apple / Siri AI
+DOMAIN-SUFFIX,gateway.icloud.com,SGP
+DOMAIN-SUFFIX,apple-relay.apple.com,SGP
+DOMAIN-SUFFIX,apple-relay.fastly-edge.com,SGP
+DOMAIN-SUFFIX,apple-relay.cloudflare.com,SGP
+DOMAIN-SUFFIX,guzzoni.apple.com,SGP
+DOMAIN-SUFFIX,cp4.cloudflare.com,SGP
+DOMAIN-SUFFIX,gspe1-ssl.ls.apple.com,SGP
+DOMAIN-SUFFIX,smoot.apple.com,SGP
+DOMAIN-SUFFIX,apple-relay.akamaized.net,SGP
+DOMAIN-SUFFIX,apple-relay.mask.apple-dns.net,SGP
+DOMAIN-SUFFIX,api-siri-prod.apple.com,SGP
+DOMAIN-SUFFIX,ls.apple.com,SGP
+DOMAIN-KEYWORD,siri,SGP
+DOMAIN-SUFFIX,issuer.apple.com,SGP
+DOMAIN-SUFFIX,ropes.apple.com,SGP
+DOMAIN-SUFFIX,apps.mzstatic.com,SGP
+DOMAIN-SUFFIX,mask.icloud.com,SGP
+DOMAIN-SUFFIX,mask-h2.icloud.com,SGP
+DOMAIN-SUFFIX,mask-api.icloud.com,SGP
+DOMAIN-SUFFIX,mask.apple-dns.net,SGP
+DOMAIN-SUFFIX,mask-t.apple-dns.net,SGP
+DOMAIN-SUFFIX,mask-api.fe.apple-dns.net,SGP
+DOMAIN-SUFFIX,mask-api.fe2.apple-dns.net,SGP
+
+# Google Gemini
+DOMAIN-SUFFIX,gemini.google.com,SGP
+DOMAIN-SUFFIX,gemini.google,SGP
+DOMAIN-SUFFIX,gemini.gstatic.com,SGP
+DOMAIN-SUFFIX,bard.google.com,SGP
+DOMAIN,robinfrontend-pa.googleapis.com,SGP
+DOMAIN,webchannel-robinfrontend-pa.googleapis.com,SGP
+DOMAIN,geminiweb-pa.googleapis.com,SGP
+DOMAIN,geminiweb-pa.clients.google.com,SGP
+DOMAIN,geminiweb-pa.clients6.google.com,SGP
+DOMAIN,geller-pa.googleapis.com,SGP
+DOMAIN,proactivebackend-pa.googleapis.com,SGP
+DOMAIN-SUFFIX,generativelanguage.googleapis.com,SGP
