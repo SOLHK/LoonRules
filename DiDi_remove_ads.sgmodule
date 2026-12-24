@@ -4,10 +4,12 @@
 #!category=iKeLee
 #!URL=https://kelee.one/Tool/Loon/Lpx/DiDi_remove_ads.lpx
 #!date=2026-10-02 13:57:49
+#!version=2026-12-24-v2
 
 # Source: https://github.com/Repcz/Tool/blob/X/Surge/Module/Kelee/DiDi_remove_ads.sgmodule
 # Original plugin: https://kelee.one/Tool/Loon/Lpx/DiDi_remove_ads.lpx
 # Kept security toggles, order cards and itinerary data intact; narrowed filtering.
+# 2026-12-24-v2: leave all POI/map search traffic untouched, including the original rec_destination fields and TLS connection.
 # Adapted for personal use; upstream plugin could not be retrieved directly.
 # Original author terms: https://github.com/luestr/ProxyResource/blob/main/LICENSE (CC BY-NC-SA 4.0)
 # MIT License
@@ -53,8 +55,6 @@ http-response-jq (?i)^https://api\.udache\.com/intercity/ticket/api/v\d/core/get
 http-response-jq (?i)^https://daijia\.kuaidadi\.com(:443)?/gateway\?api=lj\.cos\.apolloConfig '. as $__solhk_original | ((try (.data |= map(select(.name != "daijia-memberInfo-config" and .name != "daijia-transfer-share-config"))) catch $__solhk_original) // $__solhk_original)'
 http-response-jq (?i)^https://api\.udache\.com/gulfstream/porsche/v\d/bronze/pinchengle_homepage_layout$ '. as $__solhk_original | ((try (.data.instances |= with_entries(select(.key | IN("dacheanycar-certificates-1", "main-card-1", "map-1", "nav-1", "tool-container-1")))) catch $__solhk_original) // $__solhk_original)'
 http-response-jq (?i)^https://api\.udache\.com/gulfstream/porsche/v\d/SFCHomeTab\? '. as $__solhk_original | ((try (.data.tab_list |= map(select(.tab_id == "passenger" or .tab_id == "driver"))) catch $__solhk_original) // $__solhk_original)'
-http-response-jq (?i)^https://poi\.map\.xiaojukeji\.com/mapapi/startinfo\?api_version '. as $__solhk_original | ((try (delpaths([["rec_destination"]])) catch $__solhk_original) // $__solhk_original)'
-http-response-jq (?i)^https://poi\.map\.xiaojukeji\.com/mapapi/poiinfo\?product_id '. as $__solhk_original | ((try (delpaths([["rec_destination"]])) catch $__solhk_original) // $__solhk_original)'
 
 http-response-jq (?i)^https://conf\.diditaxi\.com\.cn/homepage/v\d/other/fast\? '. as $__solhk_original | ((try (delpaths([["data","order_cards","marketing_card"],["data","order_cards","super_banner_card"]])) catch $__solhk_original) // $__solhk_original)'
 
@@ -68,4 +68,4 @@ http-response-jq (?i)^https://conf\.diditaxi\.com\.cn/homepage/v\d/other/fast\? 
 (?i)^https://freight\.xiaojukeji\.com/gateway\?api=freight\.d\.core\.multiDisplayV\d data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]
-hostname = %APPEND% conf.diditaxi.com.cn, common.diditaxi.com.cn, res.xiaojukeji.com, api.udache.com, daijia.kuaidadi.com, htwkop-st.xiaojukeji.com, htwkop.xiaojukeji.com, freight.xiaojukeji.com, poi.map.xiaojukeji.com
+hostname = %APPEND% conf.diditaxi.com.cn, common.diditaxi.com.cn, res.xiaojukeji.com, api.udache.com, daijia.kuaidadi.com, htwkop-st.xiaojukeji.com, htwkop.xiaojukeji.com, freight.xiaojukeji.com
