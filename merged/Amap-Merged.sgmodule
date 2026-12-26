@@ -1,0 +1,54 @@
+#!name=SOLHK 高德地图去广告整合版
+#!desc=新版 AI 首页 + 搜索、路线推荐、打车与旧首页净化（静态校验，未实机验证）
+#!author=Hey-sayiwanna, RuCu6, kelv1n1n, 可莉, ddgksf2013, zhiaon; SOLHK 配置整合
+#!category=SOLHK 去广告
+#!date=2026-12-26
+#!version=1.0
+# 原作者脚本仍从上游加载；未复制其 JS。
+# Core: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.sgmodule
+# Other references: https://surge.qingr.moe/ ; https://github.com/zhiaon/surge-modules/tree/main/raw
+# 不清空 AI 首页、主页面素材、支付成功页、天气、消息与钱包；仅对高德 UA 拦截公用调度接口。原高德模块未覆盖。可莉外部 JS 无法验证，改用已验证墨鱼脚本和原生规则。
+
+[Rule]
+DOMAIN,lnds.ossproxy.alibaba-inc.com,REJECT-NO-DROP,pre-matching
+AND,((URL-REGEX,^http:\/\/amdc\.m\.taobao\.com\/amdc\/mobileDispatch,extended-matching),(USER-AGENT,AMapiPhone*)),REJECT-NO-DROP
+DOMAIN,free-aos-cdn-image.amap.com,REJECT-NO-DROP,pre-matching
+
+[URL Rewrite]
+^https?:\/\/.*\.amap\.com\/ws\/asa\/ads_attribution - reject
+
+[Body Rewrite]
+http-response-jq (?i)^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1\? '. as $__solhk_original | ((try (delpaths([["data","sur_bar"]])) catch $__solhk_original) // $__solhk_original)'
+http-response-jq (?i)^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1\? '. as $__solhk_original | ((try (delpaths([["data","nearby_map_entry_guide"]])) catch $__solhk_original) // $__solhk_original)'
+http-response-jq (?i)^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1\? '. as $__solhk_original | ((try (delpaths([["data","small_biz_index"]])) catch $__solhk_original) // $__solhk_original)'
+http-response-jq (?i)^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1\? '. as $__solhk_original | ((try (delpaths([["data","small_biz_fun"]])) catch $__solhk_original) // $__solhk_original)'
+http-response-jq (?i)^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1\? '. as $__solhk_original | ((try (delpaths([["data","setpagesearch"]])) catch $__solhk_original) // $__solhk_original)'
+http-response-jq (?i)^https://m5-zb\.amap\.com/ws/boss/car/order/content_info\? '. as $__solhk_original | ((try (delpaths([["data","lubanData","skin"]])) catch $__solhk_original) // $__solhk_original)'
+http-response-jq (?i)^https://m5-zb\.amap\.com/ws/boss/car/order/content_info\? '. as $__solhk_original | ((try (delpaths([["data","lubanData","kingToolBoxBubble"]])) catch $__solhk_original) // $__solhk_original)'
+http-response-jq (?i)^https://m5-zb\.amap\.com/ws/boss/car/order/content_info\? '. as $__solhk_original | ((try (delpaths([["data","lubanData","popup"]])) catch $__solhk_original) // $__solhk_original)'
+http-response-jq (?i)^https://m5-zb\.amap\.com/ws/amap/hitch/passenger/content_info\? '. as $__solhk_original | ((try (delpaths([["data","lubanData","banner"]])) catch $__solhk_original) // $__solhk_original)'
+http-response-jq (?i)^https://m5\.amap\.com/ws/smartui/near_recommend\? '. as $__solhk_original | ((try (delpaths([["data","operation_activity"]])) catch $__solhk_original) // $__solhk_original)'
+http-response-jq ^https:\/\/m5\.amap\.com\/ws\/shield\/search_poi\/homepage\? 'delpaths([["history_tags"]])'
+http-response-jq ^https:\/\/m5-zb\.amap\.com\/ws\/sharedtrip\/taxi\/order_detail_car_tips\? 'delpaths([["data","carTips","data","popupInfo"]])'
+
+[Map Local]
+^https?:\/\/m5\.amap\.com\/ws\/valueadded\/alimama\/splash_screen data-type=text data="{\"result\":\"false\",\"code\":\"7\",\"message\":\"Not found.\",\"version\":\"1.0\",\"data\":{}}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/amap-aos-info-nogw\.amap\.com\/ws\/aos\/alimama\/splash_screen_rt data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/m5\.amap\.com\/ws\/(?:info_bff\/rankingCard|shield\/search_business\/process\/marketingOperationStructured|shield\/search_poi\/tips_adv|aos\/activity\/bus\/sign\/task) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/m5-zb\.amap\.com\/ws\/boss\/transportation\/diversion\/resource\/(?:driving|bus_only_refresh) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/ai\.amap\.com\/v1\/ai_rec\/nav_start data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/m5\.amap\.com\/ws\/shield\/search\/new_hotword\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/m5\.amap\.com\/ws\/faas\/amap-navigation\/card-service-(?:car-end|route-plan) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/oss\.amap\.com\/ws\/banner\/lists\/\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/m5\.amap\.com\/ws\/shield\/scene\/recommend\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https://(?:m5-x|info)\.amap\.com/{1,2}ws/shield/search/new_hotword/?(?:\?.*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https://(?:m5-x|info)\.amap\.com/{1,2}ws/shield/search_poi/tips_adv/?(?:\?.*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+[Script]
+SOLHK-Amap-HomeLegacy = type=http-response,pattern=^https?://m5\.amap\.com/ws/faas/amap-navigation/main-page(?:\?|$),requires-body=true,max-size=3145728,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/amap.js,script-update-interval=86400
+AmapPure-Home = type=http-response,pattern=^https?:\/\/ai\.amap\.com\/v1\/ai_rec\/home_qs(?:\?|$),requires-body=1,max-size=2097152,timeout=10,engine=jsc,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.v7.js,script-update-interval=86400
+AmapPure-Core = type=http-response,pattern=^https?:\/\/m5(?:-zb)?\.amap\.com\/ws\/(?:promotion-web\/resource(?:\/home)?|boss\/car\/order\/content_info|shield\/dsp\/profile\/index\/nodefaasv3|faas\/amap-navigation\/main-page-(?:aiqs|assets))(?:\?|$),requires-body=1,max-size=1048576,timeout=10,engine=jsc,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.v7.js,script-update-interval=86400
+SOLHK-Amap-msgbox = type=http-response,pattern=^https?://[^/]+\.amap\.com/ws/msgbox/pull(?:\?|$),requires-body=true,max-size=2097152,timeout=10,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/amap.js,script-update-interval=86400
+
+[MITM]
+hostname = %APPEND% ai.amap.com, m5.amap.com, m5-zb.amap.com, amap-aos-info-nogw.amap.com, m5-x.amap.com, info.amap.com, oss.amap.com, sns.amap.com

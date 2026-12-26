@@ -1,0 +1,1189 @@
+# MagicRule Surge 规则集（非 sgmodule）
+
+来源：[MagicRule](https://magicrule.pages.dev/)，2026-12-26 Surge 服务索引。共 1185 项。网站按需生成订阅地址，索引不含直接安装链接，故仅列服务名及规则条数。
+
+- 115 — 115网盘（15 条）
+- 12306 — 铁路12306（15 条）
+- 17173 — 17173（57 条）
+- 178 — 178游戏网（22 条）
+- 17zuoye — 一起作业（33 条）
+- 1Password — 1Password密码管理（15 条）
+- 2KGames — 2K Games游戏（6 条）
+- 360 — 奇虎360（289 条）
+- 360Cloud — 360云计算（30 条）
+- 36kr — 36氪（6 条）
+- 4399 — 4399小游戏（63 条）
+- 51Job — 前程无忧（19 条）
+- 56 — 56网（10 条）
+- 58TongCheng — 58同城（75 条）
+- 6JianFang — 六间房（19 条）
+- 800Best — 800best电商（29 条）
+- 8btc — 8btc（5 条）
+- 9News — 9News（14 条）
+- 9to5 — 9to5Mac（7 条）
+- AAMGame — AAMGame游戏平台（5 条）
+- ABC — 农业银行（11 条）
+- AbemaTV — AbemaTV（25 条）
+- AccuWeather — AccuWeather天气（2 条）
+- Acer — 宏碁（5 条）
+- AcFun — AcFun弹幕视频网（11 条）
+- ACG — 动漫游戏（9 条）
+- Actalis — Actalis证书（2 条）
+- AdGuard — AdGuard 广告拦截与隐私保护（19 条）
+- AdGuardSDNSFilter — AdGuard DNS Filter（187 条）
+- Adidas — 阿迪达斯（90 条）
+- Adobe — Adobe（277 条）
+- AdobeActivation — Adobe激活验证（134 条）
+- Advertising — 去广告（259052 条）
+- AdvertisingLite — 去广告精简版（189357 条）
+- AdvertisingMiTV — 小米电视广告（1775 条）
+- Aerogard — Aerogard驱蚊（3 条）
+- AFP — 法新社（2 条）
+- Agora — 声网（5 条）
+- AiQiCha — 爱企查（3 条）
+- Airbnb — Airbnb（83 条）
+- AirChina — 中国国际航空（40 条）
+- AirWick — Air Wick空气清新剂（40 条）
+- AiXcoder — AiXcoder AI 编程助手（2 条）
+- Akamai — Akamai（81 条）
+- AkamaiCloud — Akamai云计算（357 条）
+- Akiko — Akiko服装（3 条）
+- Alibaba — 阿里巴巴（1626 条）
+- AliGames — 阿里游戏（5 条）
+- AliPay — 支付宝（20 条）
+- Aliyun — 阿里云（103 条）
+- AliyunDrive — 阿里云盘（5 条）
+- AlJazeera — 半岛电视台（7 条）
+- All4 — All 4（3 条）
+- Alphabet — Alphabet 集团（1144 条）
+- Amazon — Amazon（284 条）
+- AmazonCloud — Amazon云计算（5157 条）
+- AmazonPrimeVideo — Amazon Prime Video（28 条）
+- AMD — AMD（6 条）
+- AMP — Google AMP（6 条）
+- Anaconda — Anaconda Python 数据科学平台（4 条）
+- AnandTech — AnandTech科技（1 条）
+- Android — Android（4 条）
+- AndroidDownload — Android 应用下载（15 条）
+- Anexia — Anexia云（33 条）
+- Anime — 动漫媒体（21 条）
+- Anjuke — 安居客（8 条）
+- Anker — Anker（12 条）
+- AnnasArchive — Anna's Archive电子书检索（8 条）
+- Anthropic — Anthropic（51 条）
+- AnTianKeJi — 安天科技（11 条）
+- Antivirus — 杀毒与安全软件（166 条）
+- AOL — AOL（4 条）
+- AP — 美联社（2 条）
+- ApiFox — Apifox（2 条）
+- ApiPost — ApiPost（2 条）
+- Apkpure — APKPure（6 条）
+- Apple — Apple（1957 条）
+- Apple APNs — Apple APNs（12 条）
+- AppleCDN — Apple CDN（36 条）
+- AppleDev — Apple开发者（55 条）
+- AppleDirect — Apple 直连（35 条）
+- AppleFirmware — Apple固件（178 条）
+- AppleHardware — Apple硬件（226 条）
+- AppleIntelligence — Apple 智能服务（6 条）
+- AppleMedia — Apple媒体服务（52 条）
+- AppleMusic — Apple Music（19 条）
+- AppleNews — Apple News（1 条）
+- ApplePKI — Apple证书（8 条）
+- ApplePodcasts — Apple 播客（4 条）
+- AppleProxy — Apple代理（73 条）
+- AppleTV — Apple TV（8 条）
+- AppleUpdate — Apple 更新服务（97 条）
+- AppStore — App Store（2 条）
+- ArchiveOfOurOwn — AO3同人作品存档（4 条）
+- ArchiveToday — Archive.today网页快照（7 条）
+- ArchLinux — Arch Linux（6 条）
+- Arphic — 文鼎科技（4 条）
+- ArtStation — ArtStation（2 条）
+- Asahi — 朝日新闻（7 条）
+- AsianMedia — 亚洲媒体（19 条）
+- Asobo — Asobo游戏工作室（3 条）
+- Assassin'sCreed-Odyssey — 刺客教条 奥德赛（15 条）
+- Assassin'sCreed-Origins — 刺客教条 起源（16 条）
+- ASUS — 华硕（4 条）
+- Atlassian — Atlassian（11 条）
+- ATT — AT&T（135 条）
+- ATTWatchTV — AT&T WatchTV（6 条）
+- Autodesk — Autodesk 欧特克（558 条）
+- Aviasales — Aviasales机票（3 条）
+- AWS — Amazon Web Services（77 条）
+- Azure — Microsoft Azure（154 条）
+- Bahamut — 巴哈姆特（7 条）
+- Baidu — 百度（341 条）
+- BaiduCloud — 百度云计算（141 条）
+- BaiFenDian — 百分点（10 条）
+- BaiShanYunKeJi — 白山耘科技（61 条）
+- Bandcamp — Bandcamp音乐（2 条）
+- Bangumi — Bangumi番组（3 条）
+- BaoFengYingYin — 暴风影音（16 条）
+- Barrons — 巴伦周刊（4 条）
+- BBC — BBC（40 条）
+- Beats — Beats（717 条）
+- Beget — Beget托管（14 条）
+- Beisen — 北森（8 条）
+- Bestbuy — 百思买（82 条）
+- BeStore — 良品铺子（3 条）
+- BestTV — 百视通（7 条）
+- Bethesda — Bethesda游戏（6 条）
+- BetterExplained — BetterExplained数学编程（1 条）
+- BianFeng — 边锋网络（100 条）
+- BiliBili — 哔哩哔哩（127 条）
+- BiliBiliGame — B站游戏平台（6 条）
+- Binance — 币安交易所（48 条）
+- Bing — 必应（41 条）
+- BitAuto — 易车（5 条）
+- BitSquare — Bisq交易所（3 条）
+- Bitwarden — Bitwarden 密码管理（5 条）
+- BJYouth — 北京青年报（4 条）
+- Blender — Blender三维（3 条）
+- Blizzard — 暴雪娱乐（50 条）
+- Blogspot — Blogger / Blogspot（76 条）
+- Bloomberg — 彭博（61 条）
+- BlueArchive — 蔚蓝档案（3 条）
+- Blued — Blued（32 条）
+- BluepochGames — 深蓝互动游戏（1 条）
+- Blurams — Blurams 智能安防（2 条）
+- BMW — 宝马（728 条）
+- BOC — 中国银行（22 条）
+- BOCOM — 交通银行（6 条）
+- Bohemia — Bohemia游戏（9 条）
+- Booking — Booking预订（3 条）
+- Books — 博客来（2 条）
+- Bootcss — BootCDN（4 条）
+- BoXun — 博讯（2 条）
+- Brave — Brave 浏览器（6 条）
+- Bridgestone — 普利司通轮胎（98 条）
+- BrightCove — BrightCove（17 条）
+- Brilliant — Brilliant 在线学习（1 条）
+- BuBeiDanCi — 不背单词（3 条）
+- Bushiroad — Bushiroad娱乐（32 条）
+- BuyMeACoffee — Buy Me a Coffee（2 条）
+- Buypass — Buypass（5 条）
+- Bybit — Bybit交易所（22 条）
+- ByteDance — 字节跳动（1069 条）
+- ByteDanceAI — 字节跳动国际 AI（7 条）
+- CableTV — Cable TV（5 条）
+- CaiNiao — 菜鸟裹裹（14 条）
+- CaiXinChuanMei — 财新传媒（24 条）
+- CalgonCarbon — Calgon Carbon（19 条）
+- Camera360 — Camera360（8 条）
+- Canon — 佳能（71 条）
+- Canva — Canva 在线设计（6 条）
+- CapitalOnline — 资本在线（2 条）
+- CAS — CA证书机构（259 条）
+- CasImages — Casimages图片托管（1 条）
+- CBS — CBS（41 条）
+- CCB — 建设银行（18 条）
+- CCTV — 央视（47 条）
+- CDEK — CDEK快递（3 条）
+- CDN77 — CDN77（2 条）
+- CEB — 光大银行（15 条）
+- Certinomis — Certinomis证书（2 条）
+- Certum — Certum证书（3 条）
+- CGB — 广发银行（4 条）
+- ChangYou — 畅游（9 条）
+- Chegg — Chegg学习平台（2 条）
+- ChengTongWangPan — 城通网盘（4 条）
+- China — 中国（10371 条）
+- ChinaASN — 中国ASN（5076 条）
+- ChinaBroadnet — 中国广电（9 条）
+- ChinaGame — 中国游戏（311 条）
+- ChinaIPs — 中国IP（21082 条）
+- ChinaIPTV — IPTV中国大陆地区（2297 条）
+- ChinaMax — 国内网站/IP合集（38082 条）
+- ChinaMedia — 中国媒体（361 条）
+- ChinaMobile — 中国移动（56 条）
+- ChinaNews — 中国新闻网（9 条）
+- ChinaPost — 中国邮政（20 条）
+- ChinaSo — 中国搜索（2 条）
+- ChinaTelecom — 中国电信（93 条）
+- ChinaUnicom — 中国联通（48 条）
+- Chinaz — 站长之家（2 条）
+- ChineseAcademyOfSciences — 中国科学院文献情报中心（44 条）
+- CHT — 中华电信（15 条）
+- ChuangKeTie — 创客贴（5 条）
+- ChunYou — 纯游（40 条）
+- CIBN — CIBN互联网电视（71 条）
+- Cisco — 思科（122 条）
+- CITIC — 中信银行（29 条）
+- CityUHK — 香港城市大学（4 条）
+- CKJR — 创客匠人（13 条）
+- Clarivate — 科睿唯安（5 条）
+- Clearasil — Clearasil护肤（3 条）
+- CloudCone — CloudCone VPS（4 条）
+- CloudConvert — 格式转换（1 条）
+- Cloudflare — Cloudflare（99 条）
+- CloudflareIPFS — Cloudflare IPFS（2 条）
+- Cloudinary — Cloudinary图片管理（2 条）
+- CloudNS — ClouDNS（2 条）
+- Clubhouse — Clubhouse（5 条）
+- ClubhouseIP — Clubhouse IP（104 条）
+- CMB — 招商银行（40 条）
+- CNB — CNB代码托管（2 条）
+- CnBlogs — 博客园（8 条）
+- CNET — CNET科技（5 条）
+- CNKI — 中国知网（18 条）
+- CNN — CNN（9 条）
+- CNNIC — 中国互联网络信息中心（50 条）
+- Code — Code.org编程教育（1 条）
+- Codeberg — Codeberg 代码托管（2 条）
+- Codecademy — Codecademy编程学习（1 条）
+- Codeforces — Codeforces 编程竞赛（1 条）
+- Coding — Coding.net代码托管（2 条）
+- Coinone — Coinone交易所（3 条）
+- Collabora — Collabora办公（4 条）
+- ColorfulClouds — 彩云天气（6 条）
+- Communication — 通信服务（160 条）
+- Comodo — Comodo（6 条）
+- ComssOne — Comss资讯（9 条）
+- ConnectivityCheck — 网络连通检测（28 条）
+- Container — 容器与云原生（9 条）
+- Contentful — Contentful CMS（2 条）
+- CoolAPK — 酷安（3 条）
+- Copilot — Microsoft Copilot（848 条）
+- CopyManga — 拷贝漫画（7 条）
+- Corel — Corel软件（5 条）
+- Costco — 好市多/开市客（3 条）
+- Coupang — Coupang电商（2 条）
+- Coursera — Coursera 在线课程（4 条）
+- CowLevel — CowLevel游戏社区（2 条）
+- CowTransfer — 奶牛快传（3 条）
+- Cryptocurrency — 加密货币（247 条）
+- CSDN — CSDN（23 条）
+- CSPAN — C-SPAN国会（2 条）
+- CTYun — 天翼云（67 条）
+- CUHK — 香港中文大学（8 条）
+- CurseForge — CurseForge游戏模组（2 条）
+- Cursor — Cursor AI 编程工具（5 条）
+- CWSeed — CW Seed（7 条）
+- CyberTrust — CyberTrust证书认证（2 条）
+- Cygames — Cygames游戏（6 条）
+- Dailymail — 每日邮报（17 条）
+- Dailymotion — Dailymotion（5 条）
+- DaMai — 红马传媒(大麦网)（11 条）
+- Dandanplay — 弹弹Play（4 条）
+- DanDanZan — 蛋蛋赞（9 条）
+- DangDang — 当当（2 条）
+- Dart — Dart编程语言（3 条）
+- DAZN — DAZN（27 条）
+- DDNS — 动态域名解析（111 条）
+- Debian — Debian（3 条）
+- Dedao — 得到（10 条）
+- Deepin — 深度科技（16 条）
+- DeepSeek — DeepSeek AI（2 条）
+- Deezer — Deezer（3 条）
+- Dell — 戴尔（314 条）
+- Deppon — 德邦快递（3 条）
+- Deribit — Deribit期权（2 条）
+- Dettol — 滴露（35 条）
+- Developer — 开发者（790 条）
+- DeviantArt — DeviantArt（3 条）
+- Dewu — 得物（45 条）
+- DianCeWangKe — 点测网科（8 条）
+- DiDi — 滴滴出行（26 条）
+- DigiCert — DigiCert（74 条）
+- DigitalOcean — DigitalOcean（6 条）
+- DiLianWangLuo — 帝联网络（14 条）
+- DingDaTech — 丁丁地图（5 条）
+- DingDong — 叮咚买菜（9 条）
+- DingTalk — 钉钉（14 条）
+- DingXiangYuan — 丁香园（16 条）
+- Direct — 直连（296 条）
+- Discord — Discord（31 条）
+- Discourse — Discourse论坛平台（3 条）
+- DiscoveryPlus — Discovery+（14 条）
+- Discuz — Discuz论坛（3 条）
+- DiSiFanShi — 第四范式（4 条）
+- Disney — Disney（250 条）
+- Disqus — Disqus（4 条）
+- DJI — 大疆（10 条）
+- DMIT — DMIT云服务器（2 条）
+- DMM — DMM（24 条）
+- DNS — DNS（121 条）
+- DNSPod — DNSPod（14 条）
+- Docker — Docker（10 条）
+- DoH — 加密 DNS（127 条）
+- Domob — 多盟（26 条）
+- DongCheDi — 懂车帝（8 条）
+- Dood — Dood（3 条）
+- DouBan — 豆瓣（3 条）
+- DouYin — 抖音（90 条）
+- Douyu — 斗鱼（13 条）
+- DowJones — 道琼斯（4 条）
+- Download — 下载（25 条）
+- Dribbble — Dribbble设计（2 条）
+- Dropbox — Dropbox（27 条）
+- DtDNS — DtDNS（17 条）
+- Dubox — 百度网盘国际版（2 条）
+- Duckduckgo — DuckDuckGo（44 条）
+- DuiTang — 堆糖图片（2 条）
+- Duolingo — 多邻国（5 条）
+- DuoWan — 多玩（27 条）
+- Durex — 杜蕾斯（62 条）
+- DuyaoSS — 虎牙斗鱼CDN（2 条）
+- Dwion — Dwion CDN（14 条）
+- DynDNS — DynDNS（8 条）
+- Dynu — Dynu（23 条）
+- EA — EA（173 条）
+- EastMoney — 东方财富（33 条）
+- eBay — eBay（370 条）
+- Ebuyer — Ebuyer电子（1 条）
+- ECommerce — 电子商务（1333 条）
+- Economist — 经济学人（4 条）
+- EduHK — 香港教育大学（3 条）
+- edX — edX 在线课程（2 条）
+- Egghead — Egghead编程教程（1 条）
+- Electron — Electron跨平台框架（1 条）
+- Eleme — 饿了么（18 条）
+- Elsevier — Elsevier学术（14 条）
+- Embark — Embark游戏工作室（4 条）
+- Embl — EMBL（7 条）
+- Emby — Emby（83 条）
+- Emojipedia — Emojipedia（3 条）
+- EncoreTVB — Encore TVB（5 条）
+- Eneba — Eneba游戏交易（2 条）
+- Enfa — 美赞臣（31 条）
+- Entrust — Entrust证书认证（10 条）
+- Envato — Envato创意（4 条）
+- Epic — Epic Games（33 条）
+- EpicBrowser — Epic隐私浏览器（1 条）
+- EscapeFromTarkov — 逃离塔科夫（3 条）
+- ESET — ESET杀毒（9 条）
+- Espn — ESPN（11 条）
+- Everbright — 光大集团（15 条）
+- Evernote — 印象笔记（1 条）
+- Facebook — Facebook/Meta（592 条）
+- FACEIT — FACEIT电竞平台（3 条）
+- FamilyMart — 全家便利店（7 条）
+- Fandom — Fandom百科（12 条）
+- FanFou — 饭否科技（4 条）
+- FangZhengDianZi — 方正电子（19 条）
+- Farfetch — Farfetch奢侈品（8 条）
+- Faronics — Faronics（19 条）
+- Fastlane — Fastlane自动化发布（2 条）
+- Fastly — Fastly CDN（9 条）
+- FastStone — FastStone看图（1 条）
+- FCBox — 菜鸟丰巢（2 条）
+- Fedora — Fedora Linux（6 条）
+- Feedly — Feedly阅读器（1 条）
+- Feishu — 飞书 字节跳动企业协作办公平台（43 条）
+- FeiZhu — 飞猪（20 条）
+- FengXiaWangLuo — 凤侠网络（8 条）
+- FengXing — 风行视频（7 条）
+- FIBank — FIBank银行（3 条）
+- Figma — Figma 设计协作（1 条）
+- Fiio — 飞傲（4 条）
+- Finish — Finish亮碟（41 条）
+- Flickr — Flickr相册（5 条）
+- FlipBoard — Flipboard（2 条）
+- FlowUs — FlowUs协作（2 条）
+- Flowwow — Flowwow鲜花（2 条）
+- Flutter — Flutter跨平台框架（3 条）
+- FontAwesome — FontAwesome图标（2 条）
+- FontExplorer — FontExplorer字体（1 条）
+- Fonts — Fonts.com字体（2 条）
+- FontShop — FontShop字体（4 条）
+- FontsInUse — FontsInUse（1 条）
+- Forbes — 福布斯（2 条）
+- Forza — Forza赛车游戏（5 条）
+- Fox — Fox（261 条）
+- FOXNOW — FOX NOW（3 条）
+- Framer — Framer设计（5 条）
+- FreeCodeCamp — FreeCodeCamp编程学习（1 条）
+- Freenode — Freenode IRC网络（1 条）
+- friDay — friDay影音（2 条）
+- FT — 金融时报（22 条）
+- FuboTV — FuboTV（2 条）
+- FunPay — FunPay游戏交易（3 条）
+- Funshion — 风行网（10 条）
+- FZDM — 泛宅（2 条）
+- Gaijin — Gaijin游戏（13 条）
+- Game — 游戏（1342 条）
+- GameDownload — 游戏下载（498 条）
+- GamerSky — 游民星空（6 条）
+- Gamesplanet — Gamesplanet游戏销售（3 条）
+- Gandi — Gandi域名（1 条）
+- Gannett — Gannett传媒（5 条）
+- GaoDe — 高德（16 条）
+- Garena — Garena（19 条）
+- GateIO — Gate.io交易所（8 条）
+- Geely — 吉利（50 条）
+- GeeTest — 极验验证（2 条）
+- Gemini — Gemini（63 条）
+- Gettyimages — Getty Images（25 条）
+- Getui — 个推（7 条）
+- GGSel — GGsel游戏账号（2 条）
+- Gigabyte — 技嘉（10 条）
+- Gismeteo — Gismeteo天气（7 条）
+- GitBook — GitBook（3 条）
+- Gitee — Gitee 码云（4 条）
+- GitHub — GitHub（74 条）
+- GitLab — GitLab（8 条）
+- Global — 全球（22218 条）
+- GlobalAI — 全球AI（873 条）
+- GlobalCDN — 全球CDN服务（197 条）
+- GlobalCloud — 全球云计算（2814 条）
+- GlobalGame — 全球游戏（906 条）
+- GlobalIPTV — IPTV全球（2814 条）
+- GlobalMedia — 全球媒体（1674 条）
+- GlobalNetDisk — 全球网盘服务（59 条）
+- GlobalScholar — 全球学术（372 条）
+- GlobalSign — Globalsign（21 条）
+- Globo — Globo传媒（40 条）
+- Glyphs — Glyphs字体（1 条）
+- GMOInternet — GMO互联网（157 条）
+- GoDaddy — GoDaddy域名（5 条）
+- Gog — GOG（14 条）
+- Golang — Go编程语言（8 条）
+- Goodreads — Goodreads（2 条）
+- Google — Google（1244 条）
+- GoogleDeepMind — Google DeepMind（61 条）
+- GoogleEarth — Google Earth（16 条）
+- GoogleFCM — 谷歌推送（50 条）
+- GooglePlay — Google Play 商店（8 条）
+- GoogleRegistry — Google 域名注册服务（13 条）
+- GoogleVoice — Google Voice（1 条）
+- GovCN — GovernmentCN（16 条）
+- Gracg — Gracg插画（2 条）
+- GrapheneOS — GrapheneOS（16 条）
+- Grok — Grok AI（5 条）
+- Groq — Groq AI（1 条）
+- Gucci — 古驰（7 条）
+- GuiGuDongLi — 硅谷动力（11 条）
+- Guokr — 果壳（2 条）
+- Haier — 海尔（7 条）
+- HainanAirlines — 海南航空（4 条）
+- HamiVideo — Hami Video（25 条）
+- HanYi — 汉仪（10 条）
+- HashiCorp — HashiCorp（8 条）
+- Haskell — Haskell编程语言（3 条）
+- HBO — HBO（95 条）
+- HBOHK — HBO(香港)（68 条）
+- HBOUSA — HBO(美国)（84 条）
+- HCaptcha — hCaptcha验证（3 条）
+- HeMa — 盒马（12 条）
+- HeroGame — 英雄互娱（5 条）
+- Heroku — Heroku（12 条）
+- Hetzner — Hetzner云（15 条）
+- HibyMusic — 海贝音乐（3 条）
+- Hijacking — 反劫持（221 条）
+- Hikvision — 海康威视（8 条）
+- HiNet — HiNet（597 条）
+- HKBN — 香港宽频（6 条）
+- HKBU — 香港浸会大学（3 条）
+- HKedcity — 香港教育城（3 条）
+- HKETGroup — 香港经济日报（13 条）
+- HKOpenTV — 香港开电视（2 条）
+- HKU — 香港大学（4 条）
+- HKUST — 香港科技大学（4 条）
+- HM — H&M（2 条）
+- Homebrew — Homebrew包管理器（2 条）
+- HomeDepot — Home Depot（2 条）
+- HongKongPost — 香港邮政证书（2 条）
+- HoYoverse — 米哈游HoYoverse（26 条）
+- HP — 惠普（159 条）
+- Hpplay — 乐播投屏（6 条）
+- HSBC — 汇丰银行（48 条）
+- HuaShuTV — 华数TV（6 条）
+- Huawei — 华为（402 条）
+- HuaweiCloud — 华为云计算（393 条）
+- Huffpost — 赫芬顿邮报（18 条）
+- HuggingFace — Hugging Face（3 条）
+- HuJiang — 沪江教育（5 条）
+- Hulu — Hulu（59 条）
+- HuluJP — Hulu(日本)（58 条）
+- HuluUSA — Hulu(美国)（58 条）
+- HumbleBundle — Humble Bundle（2 条）
+- HunanTV — 湖南TV（15 条）
+- Hupu — 虎扑（13 条）
+- HuPun — 湖畔直播（5 条）
+- HurricaneElectric — Hurricane Electric（1 条）
+- HuYa — 虎牙（7 条）
+- HWTV — HWTV（3 条）
+- IBKR — 盈透证券（21 条）
+- IBM — IBM（18 条）
+- ICable — 香港有线电视（6 条）
+- ICBC — 中国工商银行（57 条）
+- iCloud — iCloud（56 条）
+- iCloudPrivateRelay — iCloud Private Relay（9 条）
+- Identrust — Identrust（3 条）
+- IDG — IDG集团（8 条）
+- IEEE — IEEE（54 条）
+- ifanr — 爱范儿（36 条）
+- IFast — iFAST金融（14 条）
+- iFlytek — 科大讯飞（152 条）
+- IHuman — 洪恩教育（2 条）
+- IINA — IINA播放器（1 条）
+- IKEA — 宜家（95 条）
+- ImageBam — ImageBam图片（1 条）
+- ImageCurl — ImageCurl图片（3 条）
+- ImageShack — ImageShack图片（2 条）
+- ImageTwist — ImageTwist图片（1 条）
+- IMDB — IMDb（5 条）
+- ImgBB — ImgBB图片（3 条）
+- Imgix — Imgix图片CDN（2 条）
+- Imgur — Imgur（3 条）
+- ImperialCollege — 帝国理工（4 条）
+- InoReader — Inoreader阅读器（1 条）
+- InShot — InShot编辑（3 条）
+- Insider — Insider商业（16 条）
+- Instagram — Instagram（76 条）
+- Intel — 英特尔（296 条）
+- Intercom — Intercom（4 条）
+- IntSig — 合合信息（5 条）
+- Intuit — Intuit财务（35 条）
+- IPFS — IPFS 分布式存储（21 条）
+- iQIYI — 爱奇艺（82 条）
+- iQIYIIntl — 爱奇艺国际版（22 条）
+- IShuMei — 数美安全（10 条）
+- iTalkBB — iTalkBB（4 条）
+- ItchIo — itch.io独立游戏（2 条）
+- iTunes — Apple iTunes（102 条）
+- ITV — ITV（4 条）
+- IXsystems — TrueNAS存储（2 条）
+- Japonx — Japonx（14 条）
+- Jetbrains — JetBrains（26 条）
+- JetBrainsAI — JetBrains AI（3 条）
+- Jfrog — JFrog（4 条）
+- JianGuoYun — 坚果云（5 条）
+- JianShu — 简书（5 条）
+- JiBenCaoZuo — 基本操作（3 条）
+- JieMian — 界面新闻（8 条）
+- JiGuang — 极光推送（18 条）
+- JingDong — 京东（277 条）
+- JingDongCloud — 京东云计算（13 条）
+- JinJiangWenXue — 晋江文学（8 条）
+- JiyuKobo — 积蓄工房（1 条）
+- JLC — 嘉立创（43 条）
+- Johren — Johren游戏平台（2 条）
+- JOOX — JOOX（5 条）
+- Jquery — jQuery（3 条）
+- Jsdelivr — jsDelivr（3 条）
+- JTExpress — 极兔速递（22 条）
+- JueJin — 掘金（23 条）
+- JuShuiTan — 聚水潭ERP（24 条）
+- Jwplayer — JW Player（6 条）
+- Kaggle — Kaggle 数据科学（4 条）
+- KakaoTalk — KakaoTalk（65 条）
+- Kantv — Kan TV（1 条）
+- KeChuang — 科创（2 条）
+- Keep — Keep（5 条）
+- Keybase — Keybase加密（2 条）
+- KhanAcademy — 可汗学院（2 条）
+- Kick — Kick直播（1 条）
+- Kindle — Amazon Kindle（20 条）
+- KingSmith — 金史密斯（4 条）
+- Kingsoft — 金山软件（264 条）
+- KingsoftCloud — 金山云计算（53 条）
+- KKBOX — KKBOX（9 条）
+- KKTV — KKTV（5 条）
+- Konami — Konami科乐美（19 条）
+- KooLearn — 新东方在线（3 条）
+- KouDaiShiShang — 口袋时尚（22 条）
+- Kraken — Kraken交易所（2 条）
+- Ku6 — 酷6（11 条）
+- KuaiDi100 — 快递100（6 条）
+- KuaiShou — 快手（694 条）
+- KuangShi — 旷视（26 条）
+- Kubernetes — Kubernetes（2 条）
+- KuCoin — KuCoin交易所（2 条）
+- KugouKuwo — 酷狗/酷我（122 条）
+- KuKeMusic — 库客音乐（3 条）
+- KuroGames — 库洛游戏（13 条）
+- KyodoNews — 共同通讯社（9 条）
+- Lan — 本地局域网地址（173 条）
+- LanZou — 蓝奏云（28 条）
+- Laracasts — Laracasts教程（1 条）
+- LastFM — Last.fm（34 条）
+- LastPass — LastPass（5 条）
+- Launchpad — Launchpad代码托管（5 条）
+- LeJu — 乐居（23 条）
+- Lenovo — 联想（63 条）
+- LetsEncrypt — Let's Encrypt SSL证书（3 条）
+- LeTV — 乐视（21 条）
+- LG — LG（98 条）
+- Lianjia — 链家（5 条）
+- Liberapay — Liberapay赞助（2 条）
+- LibGen — Library Genesis（8 条）
+- LiePin — 猎聘（3 条）
+- Lighter — Lighter DeFi（3 条）
+- Likee — Likee短视频（35 条）
+- Limelight — Limelight（8 条）
+- LinakeSi — 乐言科技（4 条）
+- Line — Line（41 条）
+- LineTV — Line TV（10 条）
+- Linguee — Linguee翻译（2 条）
+- LinkedIn — 领英（12 条）
+- Linotype — Linotype字体（1 条）
+- Linux — Linux操作系统（2 条）
+- LinuxDo — Linux技术社区（2 条）
+- LiTV — LiTV（12 条）
+- LivePerson — LivePerson（3 条）
+- LiZhi — 荔枝FM（6 条）
+- LocalBitcoins — LocalBitcoins（2 条）
+- Logitech — 罗技（13 条）
+- LondonReal — London Real（2 条）
+- LongBridge — 长桥证券（12 条）
+- LouisVuitton — 路易威登（3 条）
+- Lowiro — Lowiro Arcaea（1 条）
+- LuckinCoffee — 瑞幸咖啡（3 条）
+- LuDaShi — 鲁大师（17 条）
+- Lumion — Lumion渲染（6 条）
+- LvMiLianChuang — 绿米联创（6 条）
+- Lysol — 来苏尔（9 条）
+- Madshi — Madshi渲染（4 条）
+- MaFengWo — 马蜂窝（3 条）
+- Magnit — Magnit零售（4 条）
+- MailCom — mail.com邮件（4 条）
+- Mailru — Mail.ru（301 条）
+- Mainichi — 每日新闻（10 条）
+- Manorama — Manorama（12 条）
+- MaoCloud — 猫云（3 条）
+- Mapbox — Mapbox地图（2 条）
+- Marketing — 思杰马克丁软件（56 条）
+- Marvel — 漫威（10 条）
+- Mastercard — 万事达卡（184 条）
+- MasterClass — MasterClass（1 条）
+- Matrix — Matrix 即时通信（9 条）
+- McDonalds — 麦当劳（45 条）
+- MDN — MDN Web文档（9 条）
+- MeadJohnson — 美赞臣营养（6 条）
+- Medium — Medium写作平台（2 条）
+- MEGA — MEGA（23 条）
+- MeiTu — 美图（13 条）
+- MeiTuan — 美团（19 条）
+- MeiZu — 魅族（15 条）
+- MetaBrainz — MetaBrainz数据（8 条）
+- Metacritic — Metacritic（1 条）
+- MeWatch — MeWatch（1 条）
+- Microsoft — Microsoft（918 条）
+- MicrosoftDev — Microsoft 开发服务（80 条）
+- MicrosoftEdge — Microsoft Edge（4 条）
+- MicrosoftPKI — 微软证书（6 条）
+- MicrosoftProxy — Microsoft 代理（83 条）
+- Midea — 美的（13 条）
+- Migu — 咪咕（15 条）
+- MikroTik — MikroTik路由（4 条）
+- MingLueZhaoHui — 明略昭辉（18 条）
+- Mini — MINI汽车（215 条）
+- Miniso — 名创优品（36 条）
+- Misskey — Misskey社交（34 条）
+- MIT — 麻省理工（4 条）
+- MiWu — 米物（3 条）
+- Mocha — Mocha.js测试框架（1 条）
+- Modrinth — Modrinth模组（1 条）
+- Mogujie — 蘑菇街（10 条）
+- Mojang — Mojang游戏（6 条）
+- Moji — 墨迹天气（7 条）
+- MOMOShop — MOMO購物網（4 条）
+- MongoDB — MongoDB（2 条）
+- Monotype — Monotype字体（14 条）
+- Moonvy — Moonvy视频（2 条）
+- MOOV — MOOV（2 条）
+- Morisawa — 森泽字体（2 条）
+- Mortein — Mortein杀虫（11 条）
+- Motorola — 摩托罗拉（25 条）
+- MoveFree — MoveFree维骨力（7 条）
+- Mozilla — Mozilla（88 条）
+- Mucinex — Mucinex感冒药（8 条）
+- MUJI — 无印良品（8 条）
+- Musixmatch — Musixmatch歌词（2 条）
+- MVideo — M.Video电子（3 条）
+- MXRoute — MXRoute邮件（5 条）
+- My5 — My5（4 条）
+- MyFonts — MyFonts字体（2 条）
+- MyRadio — MyRadio电台（2 条）
+- myTVSUPER — myTV SUPER（6 条）
+- MZed — MZed影视教育（1 条）
+- N26 — N26银行（3 条）
+- Narwal — 云鲸扫地机（2 条）
+- Naver — Naver（250 条）
+- NaverTV — Naver TV（3 条）
+- NBC — NBC（44 条）
+- NBCUniversal — NBC环球（33 条）
+- Neowin — Neowin科技（2 条）
+- NetCup — NetCup托管（24 条）
+- NetEase — 网易（190 条）
+- NeteaseCloud — 网易云计算（106 条）
+- NetEaseMusic — 网易云音乐（52 条）
+- Netflix — Netflix（1620 条）
+- Netlify — Netlify网站托管（10 条）
+- Newegg — 新蛋（2 条）
+- NewsCorp — 新闻集团（152 条）
+- Nexo — Nexo借贷（2 条）
+- Nexon — Nexon网游（6 条）
+- NGA — NGA（4 条）
+- NGAA — 新流云（29 条）
+- Nginx — Nginx（2 条）
+- NHK — 日本放送协会（4 条）
+- Niconico — Niconico（13 条）
+- NICru — RU域名注册（4 条）
+- Nike — 耐克（196 条）
+- Nikkei — 日经（6 条）
+- Nintendo — 任天堂（127 条）
+- NodeSeek — NodeSeek VPS社区（7 条）
+- NoIP — No-IP 动态 DNS（83 条）
+- Nordstrom — Nordstrom（2 条）
+- Notion — Notion（7 条）
+- Novel — 网络小说（3 条）
+- NowCoder — 牛客网（4 条）
+- NowTV — Now TV（6 条）
+- NPM — NPM 包管理（3 条）
+- NTPService — NTP服务（198 条）
+- Nurofen — Nurofen布洛芬（28 条）
+- Nvidia — 英伟达（68 条）
+- NYPost — 纽约邮报（3 条）
+- NYTimes — 纽约时报（16 条）
+- Oculus — Oculus VR（17 条）
+- OKAApps — OKA Apps（2 条）
+- OkJike — 即刻（5 条）
+- OKX — OKX交易所（10 条）
+- OneDrive — OneDrive（24 条）
+- OneKey — OneKey钱包（4 条）
+- OnePlus — 一加（8 条）
+- OP — OnePiece（3 条）
+- OpenAI — OpenAI（64 条）
+- OpenCollective — Open Collective（1 条）
+- OpenJSFoundation — OpenJS基金会（13 条）
+- OpenSourceInsights — 开源分析（4 条）
+- OpenSpeedTest — OpenSpeedTest（4 条）
+- OpenStreetMap — OpenStreetMap（9 条）
+- OpenWeather — OpenWeather（2 条）
+- OpenWrt — OpenWrt（2 条）
+- Opera — Opera浏览器（34 条）
+- OPPO — OPPO（73 条）
+- Oreilly — O'Reilly（6 条）
+- OrganicMaps — Organic Maps（2 条）
+- Origin — Origin（9 条）
+- OSChina — 开源中国（5 条）
+- Osu — osu!音游（9 条）
+- OTPBank — OTP银行（12 条）
+- OUP — 牛津大学出版（29 条）
+- OuPeng — 欧朋浏览器（9 条）
+- Ozon — Ozon电商（63 条）
+- PageCDN — PageCDN（2 条）
+- Pandora — Pandora（3 条）
+- PandoraTV — Pandora TV（2 条）
+- PasswordManager — 密码管理（32 条）
+- Pastebin — Pastebin文本分享（1 条）
+- Patreon — Patreon创作者赞助（4 条）
+- Pawchive — Pawchive图片（2 条）
+- PayPal — PayPal（248 条）
+- PBS — PBS（2 条）
+- PCCW — 电讯盈科（34 条）
+- PChomeTW — PChome Online 網路家庭（5 条）
+- Pearson — 培生教育（93 条）
+- Peppy — peppy音游（10 条）
+- Perl — Perl编程语言（5 条）
+- Perplexity — Perplexity AI（5 条）
+- Pgyer — 蒲公英内测（3 条）
+- Phoenix — 凤凰网（6 条）
+- Picsee — PicSee（6 条）
+- PikPak — PikPak（23 条）
+- Pinduoduo — 拼多多（7 条）
+- PingAn — 平安（38 条）
+- Pinterest — Pinterest（52 条）
+- PixHost — PixHost图片（1 条）
+- Pixiv — Pixiv（12 条）
+- Pixnet — 痞客邦（9 条）
+- PlayCover — PlayCover游戏运行（2 条）
+- PlayStation — PlayStation（8 条）
+- Plex — Plex媒体服务器（4 条）
+- PlutoTV — Pluto TV（2 条）
+- PocketCasts — Pocket Casts（2 条）
+- Poe — Poe AI（2 条）
+- PoloCloud — PoloCloud（2 条）
+- Polymer — Google Polymer（2 条）
+- PolyU — 香港理工（5 条）
+- Polyv — Polyv视频云（2 条）
+- PostImages — PostImages图片（2 条）
+- PotatoChat — Potato Chat（4 条）
+- PPTV — PPTV（19 条）
+- PrimeVideo — Prime Video（24 条）
+- Privacy — 隐私保护（40375 条）
+- PrivateTracker — PT下载（122 条）
+- Progress — Progress软件（6 条）
+- ProjectSekai — 世界计划音游（2 条）
+- ProQuest — ProQuest学术（2 条）
+- Protonmail — ProtonMail（9 条）
+- PSBC — 中国邮政储蓄银行（3 条）
+- PStorage — PStorage云存储（1 条）
+- PUBG — PUBG绝地求生（4 条）
+- Pugpig — Pugpig出版（3 条）
+- Purikonejp — 公主连结（5 条）
+- Python — Python（6 条）
+- QCC — 企查查（2 条）
+- QiAnXin — 奇安信（7 条）
+- QiMao — 七猫小说（6 条）
+- QingCloud — 青云QingCloud（12 条）
+- QingTingFM — 蜻蜓 FM（9 条）
+- QiNiuYun — 七牛云（54 条）
+- QiXin — 企查宝（1 条）
+- QNAP — 威联通QNAP（8 条）
+- Qobuz — Qobuz（33 条）
+- Qt — Qt跨平台框架（2 条）
+- Qualcomm — 高通（50 条）
+- Quantil — Quantil CDN（1 条）
+- QuickConnect — QuickConnect（6 条）
+- Quora — Quora（6 条）
+- Qwant — Qwant搜索（4 条）
+- QWeather — 和风天气（5 条）
+- Radiko — Radiko日本电台（3 条）
+- RaiffeisenBank — Raiffeisen银行（16 条）
+- Rakuten — 乐天（37 条）
+- Rarbg — RARBG（22 条）
+- Razer — 雷蛇（9 条）
+- RB — 利洁时（457 条）
+- ReadTheDocs — Read the Docs 文档服务（4 条）
+- REAGroup — REA房产（32 条）
+- RealType — RealType字体（2 条）
+- Reddit — Reddit（15 条）
+- Redis — Redis（2 条）
+- RedotPay — RedotPay支付（5 条）
+- REGru — REG.RU域名（3 条）
+- RemoteControl — 远程控制（8 条）
+- Renren — 人人网（2 条）
+- Reuters — 路透社（4 条）
+- Riot — Riot Games（77 条）
+- Roblox — Roblox（51 条）
+- Rockstar — Rockstar Games（18 条）
+- Roku — Roku流媒体（6 条）
+- RSSHub — RSSHub聚合工具（1 条）
+- RTHK — 香港电台（13 条）
+- RuanMei — 软媒（21 条）
+- Ruby — Ruby编程语言（2 条）
+- RubyChina — Ruby China社区（2 条）
+- Rumble — Rumble视频（2 条）
+- Rust — Rust 语言生态（4 条）
+- Ruten — 露天拍卖（2 条）
+- SafePal — SafePal钱包（2 条）
+- Salesforce — Salesforce（49 条）
+- Samsung — 三星（28 条）
+- Sankei — 产经新闻（30 条）
+- SB — SB DNS服务（8 条）
+- Scala — Scala编程语言（2 条）
+- Scaleflex — Scaleflex（3 条）
+- Scholar — 学术（372 条）
+- Schoopia — 同学派（2 条）
+- Schwab — 嘉信理财（9 条）
+- SCI — Web of Science（2 条）
+- ScienceDirect — ScienceDirect 科学文献（2 条）
+- SciHub — Sci-Hub学术（6 条）
+- SCMP — 南华早报（2 条）
+- Seasun — 西山居（8 条）
+- Sectigo — Sectigo（21 条）
+- SegmentFault — 思否开发者社区（2 条）
+- Selectel — Selectel云（24 条）
+- Sentry — Sentry 错误监控（4 条）
+- ServicePipe — ServicePipe（2 条）
+- SFExpress — 顺丰速运（22 条）
+- Shanbay — 扇贝（2 条）
+- ShangHaiJuXiao — 上海聚效（5 条）
+- Shanling — 山灵音响（5 条）
+- ShareThis — ShareThis分享（1 条）
+- ShenMa — 神马（13 条）
+- ShiJiChaoXing — 世纪超星（36 条）
+- ShiNongZhiKe — 识农智能科技（3 条）
+- Shopee — Shopee（21 条）
+- Shopify — Shopify（8 条）
+- Showtime — Showtime流媒体（2 条）
+- Signal — Signal（8 条）
+- Sina — 新浪（142 条）
+- SingTaoNews — 星岛日报（18 条）
+- Siri — Siri（2 条）
+- SitePoint — SitePoint（1 条）
+- Skillshare — Skillshare（1 条）
+- Sky — Sky（13 条）
+- SkyGO — Sky GO（17 条）
+- Slack — Slack（11 条）
+- Sling — Sling TV（5 条）
+- SmarTone — 数码通（15 条）
+- SMTiaoJiaoShi — 教师平台（2 条）
+- SMZDM — 什么值得买（9 条）
+- Snap — Snapchat（9 条）
+- SNK — SNK游戏（4 条）
+- SNodeHome — SNode智能家居（3 条）
+- SocialMediaGlobal — 全球社交媒体（627 条）
+- SoftBank — 软银（20 条）
+- Sogou — 搜狗（40 条）
+- Sohu — 搜狐（83 条）
+- Sony — 索尼（128 条）
+- SouFang — 搜房（11 条）
+- SoundCloud — SoundCloud（5 条）
+- SourceForge — SourceForge（4 条）
+- SourceHut — SourceHut代码托管（2 条）
+- SpaceMail — SpaceMail邮件（1 条）
+- Spaceship — Spaceship域名（2 条）
+- SpaceX — SpaceX（2 条）
+- Spark — Spark（5 条）
+- Speedtest — Speedtest（3632 条）
+- Spiceworks — Spiceworks社区（2 条）
+- Spotify — Spotify（40 条）
+- Springer — Springer学术（5 条）
+- SquareUp — Square支付（12 条）
+- SSLCom — SSL.com证书（2 条）
+- Stackexchange — Stack Exchange（25 条）
+- StackPath — StackPath CDN（2 条）
+- Stage1st — Stage1st论坛（2 条）
+- StandardChartered — 渣打银行（4 条）
+- Starbucks — 星巴克（67 条）
+- StarfieldTech — Starfield SSL（1 条）
+- StarPlus — Star+流媒体（6 条）
+- Startpage — Startpage搜索（2 条）
+- StarWorld — StarWorld游戏平台（25 条）
+- StaticFile — Staticfile前端CDN（2 条）
+- Steam — Steam（97 条）
+- SteamCN — Steam中国（18 条）
+- SteamUnlocked — SteamUnlocked游戏资源（1 条）
+- Steemit — Steemit（1 条）
+- STOExpress — 申通快递（6 条）
+- StraitsX — StraitsX支付（3 条）
+- Streamable — Streamable视频（2 条）
+- Strepsils — Strepsils润喉（33 条）
+- Stripe — Stripe 支付服务（8 条）
+- STUN — STUN / WebRTC 服务（359 条）
+- SublimeText — Sublime Text（4 条）
+- SuiShiChuanMei — 随视传媒（14 条）
+- SumKoo — 数木科技（10 条）
+- SuNing — 苏宁（31 条）
+- Supercell — Supercell（23 条）
+- SurugaYa — 駿河屋（2 条）
+- SVP — SVP视频增强（1 条）
+- Swift — Swift（4 条）
+- SwissSign — SwissSign证书（31 条）
+- SymantecPKI — 赛门铁克证书（5 条）
+- Synology — 群晖（27 条）
+- TaiheMusic — 太合音乐（12 条）
+- TaiKang — 泰康（59 条）
+- Tailscale — Tailscale 组网（3 条）
+- TaiWanGood — 台湾好（3 条）
+- TakeTwo — Take-Two Interactive（17 条）
+- Taomee — 淘米（2 条）
+- TapTap — TapTap（9 条）
+- Target — Target零售（3 条）
+- TaylorFrancis — Taylor&Francis（4 条）
+- TCL — TCL（30 条）
+- Teambition — Teambition（10 条）
+- TeamSpeak — TeamSpeak语音通讯（3 条）
+- TeamViewer — TeamViewer（13 条）
+- Technogym — Technogym健身（8 条）
+- TechTimes — TechTimes（1 条）
+- Telegram — Telegram（69 条）
+- TempMail — 临时邮箱（1 条）
+- Tencent — 腾讯（2781 条）
+- TencentCloud — 腾讯云计算（2715 条）
+- TencentDev — 腾讯开发服务（16 条）
+- TencentLoLMobile — 腾讯英雄联盟手游（3 条）
+- TencentTME — 腾讯音乐娱乐（45 条）
+- TencentVideo — 腾讯视频（2 条）
+- TendCloud — 腾云数据（5 条）
+- TeraBox — TeraBox（7 条）
+- Termux — Termux终端（3 条）
+- Tesla — 特斯拉（13 条）
+- TestFlight — TestFlight（2 条）
+- TeX — TeX排版（4 条）
+- TGBus — 电玩巴士（1 条）
+- TheGuardian — 卫报（9 条）
+- TheLinuxFoundation — Linux基金会（17 条）
+- TheSun — 太阳报（7 条）
+- TheTimes — 泰晤士报（9 条）
+- TheType — TheType字体（3 条）
+- ThomsonReuters — 汤森路透（32 条）
+- Threads — Threads社交（2 条）
+- TianCity — 天畅网络（2 条）
+- TianTianKanKan — 天天看看（4 条）
+- TianWeiChengXin — 天威诚信（23 条）
+- TianYaForum — 天涯社区（13 条）
+- TIDAL — TIDAL（5 条）
+- Tidelift — Tidelift赞助（1 条）
+- TigerFintech — 老虎证券（20 条）
+- TikTok — TikTok（67 条）
+- Timeweb — Timeweb托管（10 条）
+- TMDB — TMDB 影视数据库（4 条）
+- TMTPost — 钛媒体（8 条）
+- TokyoSports — 东京体育（2 条）
+- Tonec — IDM下载器（3 条）
+- TongCheng — 同程（8 条）
+- TrackerNetwork — Tracker游戏统计（3 条）
+- Trae — Trae AI 编程（12 条）
+- TranslateWiki — Translatewiki（2 条）
+- Trello — Trello 项目管理（2 条）
+- TrustAsia — 天威诚信证书（11 条）
+- Trustwave — Trustwave安全（1 条）
+- Tubi — Tubi流媒体（4 条）
+- Tumblr — Tumblr（3 条）
+- Tutanota — Tuta 加密邮件（6 条）
+- TVB — TVB（22 条）
+- TVDB — TVDB 影视数据库（1 条）
+- TVer — TVer（7 条）
+- TWCA — TWCA证书（1 条）
+- Twilio — Twilio通信（3 条）
+- Twitch — Twitch（59 条）
+- Twitter — Twitter（36 条）
+- Typekit — Adobe Fonts（2 条）
+- TypeNetwork — TypeNetwork字体（1 条）
+- Typography — Typography字体（1 条）
+- U17 — 有妖气（3 条）
+- Uber — Uber（3 条）
+- UBI — 育碧（7 条）
+- Ubisoft — 育碧游戏（31 条）
+- Ubuntu — Ubuntu（54 条）
+- UbuntuKylin — 优麒麟（2 条）
+- UC — UC浏览器（42 条）
+- UCloud — 优刻得（59 条）
+- Udacity — Udacity教育（1 条）
+- Udemy — Udemy 在线课程（2 条）
+- Umeng — 友盟+（32 条）
+- UnionPay — 中国银联（53 条）
+- Unity — Unity（25 条）
+- UOLiv — 利物浦大学（4 条）
+- UPYun — 又拍云（16 条）
+- URLShortener — URL 短链接（5 条）
+- UsersDrive — UsersDrive文件托管（2 条）
+- UUChat — UU游戏语音（22 条）
+- V8 — V8 JavaScript引擎（2 条）
+- Vancl — 凡客（3 条）
+- Vanish — Vanish衣物护理（47 条）
+- Vaptcha — Vaptcha验证（2 条）
+- Veet — Veet脱毛（45 条）
+- Vercel — Vercel（34 条）
+- Verisign — Verisign（83 条）
+- Verizon — Verizon（215 条）
+- VGTime — VGTime游戏资讯（1 条）
+- VidolTV — Vidol TV（1 条）
+- VikACG — VikACG（2 条）
+- Viki — Viki（8 条）
+- Vimeo — Vimeo（16 条）
+- VipShop — 唯品会（4 条）
+- VISA — VISA（160 条）
+- VisualArts — Visual Arts游戏（14 条）
+- Viu — Viu视频（6 条）
+- ViuTV — ViuTV（15 条）
+- Vivo — vivo（17 条）
+- VK — VK（52 条）
+- VMware — VMware虚拟化（104 条）
+- VoIP — VoIP 通信（9 条）
+- Volcengine — 火山引擎（279 条）
+- Voxmedia — Vox Media（16 条）
+- VRCDN — VRCDN直播（3 条）
+- VRChat — VRChat社交（3 条）
+- Vultr — Vultr云服务器（1 条）
+- Wallhaven — Wallhaven壁纸（2 条）
+- Walmart — Walmart（10 条）
+- WanFang — 万方数据（2 条）
+- WangSuKeJi — 网宿科技（193 条）
+- WangXinKeJi — 网心科技（26 条）
+- WanKaHuanJu — 玩咖欢聚（29 条）
+- WanMeiShiJie — 完美世界（22 条）
+- WarGaming — Wargaming游戏（12 条）
+- Wasu — 华数传媒（6 条）
+- WBGames — WB Games（6 条）
+- WeatherCN — 华风天气（5 条）
+- WebArchive — 网络存档（18 条）
+- WebEx — WebEx会议（16 条）
+- WebType — WebType字体（1 条）
+- WeChat — 微信（21 条）
+- Weibo — 微博（4 条）
+- WeiPhone — 威锋网（4 条）
+- WeiZhiYunDong — 微至云动（4 条）
+- WenJuanXing — 问卷星（4 条）
+- WenShuShu — 文叔叔传输（12 条）
+- Westerndigital — 西部数据（23 条）
+- WeTV — WeTV（7 条）
+- Whatsapp — WhatsApp（30 条）
+- WholeFoods — Whole Foods（7 条）
+- Whoosh — Whoosh出行（2 条）
+- WiFiMaster — WiFi万能钥匙（62 条）
+- WikiCN — 中文百科（15 条）
+- WikiDot — Wikidot（2 条）
+- WikiHow — WikiHow百科（1 条）
+- Wikimedia — 维基媒体（20 条）
+- Wikipedia — 维基（12 条）
+- Wildberries — Wildberries（114 条）
+- WildRift — 英雄联盟手游（3 条）
+- Windsurf — Windsurf AI 编程（4 条）
+- Windy — Windy 天气预报与可视化平台（1 条）
+- Wise — Wise汇款（2 条）
+- WISeKey — WISeKey安全（4 条）
+- Wish — Wish电商（1 条）
+- Wistia — Wistia视频（3 条）
+- WIX — WIX（9 条）
+- WoLai — 我来（5 条）
+- Woolite — Woolite洗涤（7 条）
+- Wordpress — WordPress（10 条）
+- WPS — WPS Office（13 条）
+- WSJ — 华尔街日报（13 条）
+- X5 — X5零售（35 条）
+- Xbox — Xbox（45 条）
+- XD — XD设计社区（12 条）
+- XDA — XDA开发者社区（4 条）
+- XEdge — XEdge加速（4 条）
+- XiamiMusic — 虾米音乐（5 条）
+- XianYu — 闲鱼（16 条）
+- XiaoGouKeJi — 小狗科技（23 条）
+- XiaoHeihe — 小黑盒（8 条）
+- XiaoHongShu — 小红书（12 条）
+- XiaoMi — 小米（199 条）
+- XiaomiAI — 小米 AI（5 条）
+- XiaoYuanKeJi — 小源科技（5 条）
+- XiaoYuZhou — 小宇宙播客（5 条）
+- XieCheng — 携程（46 条）
+- XiMaLaYa — 喜马拉雅（19 条）
+- XTom — xTom服务器（12 条）
+- XueErSi — 学而思（15 条）
+- XueQiu — 雪球（11 条）
+- Xunlei — 迅雷（36 条）
+- Yahoo — Yahoo（178 条）
+- Yandex — Yandex（214 条）
+- YCombinator — Y Combinator（2 条）
+- YiXiaKeJi — 一下科技（14 条）
+- YiZhiBo — 易直播（5 条）
+- YNet — Ynet传媒（3 条）
+- YnoProject — Yno同人游戏（1 条）
+- Yokaverse — 姚记乐元素（9 条）
+- Yomiuri — 读卖新闻（13 条）
+- YoStar — Yostar游戏（9 条）
+- Youku — 优酷（62 条）
+- YouMengChuangXiang — 游梦创想（21 条）
+- YouMind — YouMind（3 条）
+- YouTube — YouTube（190 条）
+- YouTubeMusic — YouTube Music（1 条）
+- YouZan — 有赞（7 条）
+- YTOExpress — 圆通速递（43 条）
+- YuanBei — 圆贝信息（5 条）
+- YuanFuDao — 猿辅导（92 条）
+- YuKeTang — 雨课堂（2 条）
+- YundaExpress — 韵达快递（9 条）
+- YunFanJiaSu — 云帆加速（32 条）
+- YY — YY 直播（5 条）
+- YYeTs — 人人影视（21 条）
+- Zaobao — 联合早报（3 条）
+- ZB — 直播吧（4 条）
+- ZDNS — 国家工程研究中心（12 条）
+- Zee — Zee（23 条）
+- ZeeTV — Zee TV（9 条）
+- Zendesk — Zendesk（6 条）
+- Zeplin — Zeplin设计交付（2 条）
+- ZhangYue — 掌阅（26 条）
+- Zhihu — 知乎（6 条）
+- ZhiYinManKe — 知音漫客（17 条）
+- ZhiYunZhong — 智云众（8 条）
+- ZhongGuoShiHua — 中国石化（5 条）
+- ZhongWeiShiJi — 中维世纪（17 条）
+- ZhongYuanYiShang — 中元易尚（10 条）
+- ZhuanZhuan — 转转（4 条）
+- ZhuBaJie — 猪八戒（5 条）
+- Ziroom — 自如（2 条）
+- Zoho — Zoho（13 条）
+- Zoom — Zoom 视频会议（3 条）
+- Zotero — Zotero 文献管理（1 条）
+- Zscaler — Zscaler安全（17 条）
+- ZTE — 中兴通讯（7 条）
+- ZTOExpress — 中通快递（13 条）
+- ZuoYeBang — 作业帮（5 条）
+- Zynga — Zynga社交游戏（3 条）

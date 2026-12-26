@@ -1,0 +1,89 @@
+#!name=SOLHK 拼多多去广告整合版
+#!desc=新版核心 + 扫码取件推荐及直播浮层过滤；收窄 IP 拦截（静态校验，未实机验证）
+#!author=Hey-sayiwanna, ZenmoFeiShi, 可莉, Servant9527, zhiaon; SOLHK 配置整合
+#!category=SOLHK 去广告
+#!date=2026-12-26
+#!version=1.0
+#!arguments=脚本引擎:jsc
+#!arguments-desc=脚本引擎：jsc 或 webview；App 内可调整去广告设置。
+# 原作者脚本仍从上游加载；未复制其 JS。
+# Core: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDDPure.sgmodule
+# Other references: https://surge.qingr.moe/ ; https://github.com/zhiaon/surge-modules/tree/main/raw
+# 不叠加旧首页脚本、不清空下单详情或动态组件 CDN，去掉整网段及未限定 App 的裸 IP URL 拦截。
+
+[Rule]
+AND,((DOMAIN-SUFFIX,pinduoduo.com,extended-matching),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN-SUFFIX,yangkeduo.com,extended-matching),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN-SUFFIX,pinduoduo.net,extended-matching),(PROTOCOL,QUIC)),REJECT
+DOMAIN,titan.pinduoduo.com,REJECT-NO-DROP,extended-matching
+DOMAIN,titan-mt.pinduoduo.com,REJECT-NO-DROP,extended-matching
+DOMAIN,titan.yangkeduo.com,REJECT-NO-DROP,extended-matching
+DOMAIN,titan-a.pinduoduo.com,REJECT-NO-DROP,extended-matching
+DOMAIN,titan-b.pinduoduo.com,REJECT-NO-DROP,extended-matching
+DOMAIN,titan-c.pinduoduo.com,REJECT-NO-DROP,extended-matching
+DOMAIN,titan-d.pinduoduo.com,REJECT-NO-DROP,extended-matching
+DOMAIN,titan-im.pinduoduo.com,REJECT-NO-DROP,extended-matching
+DOMAIN,titan-v2.pinduoduo.com,REJECT-NO-DROP,extended-matching
+DOMAIN,titan-ws.pinduoduo.com,REJECT-NO-DROP,extended-matching
+DOMAIN,titan-im.yangkeduo.com,REJECT-NO-DROP,extended-matching
+DOMAIN,titan-mt.yangkeduo.com,REJECT-NO-DROP,extended-matching
+DOMAIN,longlink.pinduoduo.com,REJECT-NO-DROP,extended-matching
+DOMAIN,longlink.yangkeduo.com,REJECT-NO-DROP,extended-matching
+DOMAIN,quic.pinduoduo.com,REJECT-NO-DROP,extended-matching
+DOMAIN,api-ipv6.pinduoduo.com,REJECT-NO-DROP,extended-matching
+DOMAIN,api-ipv6.yangkeduo.com,REJECT-NO-DROP,extended-matching
+DOMAIN,xg.pinduoduo.com,REJECT-NO-DROP,extended-matching
+DOMAIN,xg.yangkeduo.com,REJECT-NO-DROP,extended-matching
+IP-CIDR,101.35.204.35/32,REJECT-NO-DROP,no-resolve,pre-matching
+IP-CIDR,101.35.212.35/32,REJECT-NO-DROP,no-resolve,pre-matching
+IP-CIDR,81.69.130.131/32,REJECT-NO-DROP,no-resolve,pre-matching
+IP-CIDR,81.69.130.121/32,REJECT-NO-DROP,no-resolve,pre-matching
+IP-CIDR,121.5.84.85/32,REJECT-NO-DROP,no-resolve,pre-matching
+AND,((URL-REGEX,^http:\/\/(?:[0-9]+\.){3}[0-9]+(?:\/v?\d+)?\/d\d?\?,extended-matching),(USER-AGENT,*pinduoduo*)),REJECT-NO-DROP
+AND,((URL-REGEX,^http:\/\/\[[0-9a-fA-F:]+\](?:\/v?\d+)?\/d\d?\?,extended-matching),(USER-AGENT,*pinduoduo*)),REJECT-NO-DROP
+AND,((IP-CIDR,81.69.104.17/32,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching)))),REJECT-NO-DROP
+AND,((IP-CIDR,81.69.104.33/32,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching)))),REJECT-NO-DROP
+AND,((IP-CIDR,81.69.105.47/32,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching)))),REJECT-NO-DROP
+AND,((IP-CIDR,81.69.105.56/32,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching)))),REJECT-NO-DROP
+AND,((IP-CIDR,81.69.116.33/32,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching)))),REJECT-NO-DROP
+AND,((IP-CIDR,81.69.204.21/32,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching)))),REJECT-NO-DROP
+AND,((IP-CIDR,111.231.95.17/32,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching)))),REJECT-NO-DROP
+AND,((IP-CIDR,111.231.130.223/32,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching)))),REJECT-NO-DROP
+AND,((IP-CIDR,212.129.232.162/32,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching)))),REJECT-NO-DROP
+AND,((IP-CIDR,81.69.208.23/32,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching)))),REJECT-NO-DROP
+AND,((IP-CIDR,49.234.252.81/32,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching)))),REJECT-NO-DROP
+AND,((IP-CIDR,175.24.144.100/32,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching)))),REJECT-NO-DROP
+DOMAIN,th.pinduoduo.com,REJECT-NO-DROP,pre-matching
+DOMAIN,th-a.pinduoduo.com,REJECT-NO-DROP,pre-matching
+DOMAIN,th-b.pinduoduo.com,REJECT-NO-DROP,pre-matching
+DOMAIN,th.yangkeduo.com,REJECT-NO-DROP,pre-matching
+DOMAIN,ta.pinduoduo.com,REJECT-NO-DROP,pre-matching
+DOMAIN,ta-a.pinduoduo.com,REJECT-NO-DROP,pre-matching
+DOMAIN,ta.yangkeduo.com,REJECT-NO-DROP,pre-matching
+DOMAIN,abtk.pinduoduo.com,REJECT-NO-DROP,pre-matching
+DOMAIN,apm.pinduoduo.com,REJECT-NO-DROP,pre-matching
+DOMAIN,apm-a.pinduoduo.com,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,pinduoduo.com,DIRECT
+DOMAIN-SUFFIX,pinduoduo.net,DIRECT
+DOMAIN-SUFFIX,yangkeduo.com,DIRECT
+DOMAIN-SUFFIX,pddpic.com,DIRECT
+DOMAIN-SUFFIX,pddugc.com,DIRECT
+
+[Body Rewrite]
+http-response-jq ^https?://api\.pinduoduo\.com/api/oak/integration/render(?:\?|$) 'if type=="object" then delpaths([["ui","live_section","float_info"]]) else . end'
+
+[Map Local]
+^https?:\/\/(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/api\/cappuccino\/splash(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/api\/growth\/nagato\/app\/index\/gather(?:\?|$) data-type=text data="{\"newer_index_banner\":{\"valid_data\":false},\"push_banner\":{\"valid_data\":false}}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/api\/light\/live_tab\/query\/live_red_dot(?:\?|$) data-type=text data="{\"success\":true,\"error_code\":1000000,\"result\":{\"red_dot_result_list\":[]}}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/api\/(?:aquarius|flow)\/hungary\/(?:window\/)?global\/ data-type=text data="{\"result\":{\"list\":[]},\"list\":[]}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/m\.pinduoduo\.net\/(?:vlayer_tab_popup\.html|mhu_lucky_prefetch\.json) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/(?:search_hotquery|api\/(?:zaire_biz\/chat\/resource\/get_list_data|caterham\/v\d+\/query\/(?:new_chat_group|personal|my_order_group|order_detail_group|likes)(?:_elder)?|aristotle\/(?:unrated_order_for_unreceived_tab|query_order_list_tabs_element)|engels\/(?:reviews\/require\/append|wait\/receive\/review)|brand-olay\/goods_detail\/bybt_guide|oak\/integration\/render\/banner_popup|goods_detail_lego_pages\/get_config\/banner_popup|buffon\/nasus\/recommend|alexa\/goods\/back_up|phantom\/gbdbpdv\/extra|manufacturer\/cross\/shortcut\/list|tyrion\/arec_list|dunkirk\/liveactivity\/push\/create\/url\/report))(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+[Script]
+PDDPure-Settings = type=http-request,pattern=^https?:\/\/(?:m\.pinduoduo\.net|mobile\.yangkeduo\.com)\/pddpure\/,requires-body=0,timeout=10,engine=webview,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v15.js
+PDDPure-Core = type=http-response,pattern=^https?:\/\/(?:(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/(?:api\/(?:alexa\/(?:homepage\/hub(?:\/[a-z0-9_]+)?|cells\/hub\/v\d+)|philo\/personal\/hub(?:\/[a-z0-9_]+)?|oak\/integration\/render|aristotle\/order_list_v\d+|express\/post\/waybill\/red_packet\/goods_list|caterham\/v\d+\/query\/order_express_group(?:_elder)?|brand-hermes-special-api\/widget\/getall)|order\/[^?]*|search))(?:\?|$),requires-body=1,max-size=2097152,timeout=8,engine={{{脚本引擎}}},script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v15.js,script-update-interval=86400
+SOLHK-PDD-Pickup = type=http-response, pattern=^https:\/\/m\.pinduoduo\.net\/mdkd\/package\?from_app_scan, script-path=https://cdn.jsdelivr.net/gh/Servant9527/Surge@main/JS%20folder/PinDuoDuo_PinDuoDuo_remove_ads.js, requires-body=true, max-size=2097152
+
+[MITM]
+hostname = %APPEND% api.pinduoduo.com, api.yangkeduo.com, mobile.yangkeduo.com, m.pinduoduo.net

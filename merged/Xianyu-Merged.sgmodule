@@ -1,0 +1,51 @@
+#!name=SOLHK 闲鱼去广告整合版
+#!desc=新版搜索、首页、开屏核心 + 独立同城和推荐接口补充（静态校验，未实机验证）
+#!author=Hey-sayiwanna, 可莉, 奶思, ishowshu, androidcn; SOLHK 配置整合
+#!category=SOLHK 去广告
+#!date=2026-12-26
+#!version=1.0
+# 原作者脚本仍从上游加载；未复制其 JS。
+# Core: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xianyu/XianyuPure.sgmodule
+# Other references: https://surge.qingr.moe/ ; https://github.com/zhiaon/surge-modules/tree/main/raw
+# 不叠加搜索或首页同类脚本，不改订单/交易详情，不新增整域淘宝调度拦截。
+
+[Rule]
+AND,((DOMAIN-SUFFIX,goofish.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN,acs.m.goofish.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+AND,((DOMAIN,g-acs.m.goofish.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+AND,((DOMAIN,h5.m.goofish.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+AND,((IP-CIDR,59.82.113.36/32,no-resolve),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP)))),REJECT-NO-DROP
+AND,((IP-CIDR,59.82.9.241/32,no-resolve),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP)))),REJECT-NO-DROP
+AND,((IP-CIDR,59.82.121.221/32,no-resolve),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP)))),REJECT-NO-DROP
+AND,((IP-CIDR,59.82.9.241/32,no-resolve),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT-NO-DROP
+AND,((IP-CIDR,59.82.121.221/32,no-resolve),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT-NO-DROP
+AND,((IP-CIDR,223.242.32.2/32,no-resolve),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP)))),REJECT-NO-DROP
+AND,((IP-CIDR,223.242.32.3/32,no-resolve),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP)))),REJECT-NO-DROP
+AND,((IP-CIDR,221.231.83.17/32,no-resolve),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP)))),REJECT-NO-DROP
+AND,((IP-CIDR,221.231.83.18/32,no-resolve),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP)))),REJECT-NO-DROP
+AND,((IP-CIDR,223.242.32.2/32,no-resolve),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT-NO-DROP
+AND,((IP-CIDR,223.242.32.3/32,no-resolve),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT-NO-DROP
+DOMAIN,amdc.m.goofish.com,REJECT-NO-DROP,extended-matching,pre-matching
+DOMAIN,adashx.m.taobao.com,REJECT-NO-DROP,pre-matching
+DOMAIN,adashxgc.ut.taobao.com,REJECT-NO-DROP,pre-matching
+DOMAIN,h-adashx.ut.taobao.com,REJECT-NO-DROP,pre-matching
+DOMAIN,fourier.taobao.com,REJECT-NO-DROP,pre-matching
+DOMAIN,s-gm.mmstat.com,REJECT-NO-DROP,pre-matching
+DOMAIN,gm.mmstat.com,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,goofish.com,DIRECT
+
+[Body Rewrite]
+http-response-jq ^https?://(?:g-)?acs\.m\.goofish\.com/gw/mtop\.taobao\.idlehome\.home\.newitem\.page/ 'if (.data.sections? | type) == "array" then .data.sections |= map(select((.data.clickParam.args.cardType? // "") != "mamaAD")) else . end'
+
+[Map Local]
+^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.(?:idle\.idleadv\.scene\.restore|idle\.mini\.game\.recommend\.user\.profile)\/ data-type=text data="{\"api\":\"\",\"data\":{},\"ret\":[\"SUCCESS::调用成功\"],\"v\":\"1.0\"}" status-code=200 header="Content-Type:application/json"
+^https?://(?:g-)?acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.(?:item\.recommend\.list|local\.near\.by\.corner\.info|playboy\.recommend)/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+[Script]
+XianyuPure-UI = type=http-request,pattern=^https?:\/\/h5\.m\.goofish\.com\/hey-xianyu-settings,requires-body=0,max-size=524288,timeout=10,engine=jsc,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xianyu/XianyuPure.v9.js,script-update-interval=86400
+XianyuPure-Core = type=http-response,pattern=^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.(?:taobao\.idlecommerce\.splash\.(?:async\.)?ads|taobao\.idlehome\.home\.(?:nextfresh|circle\.list)|taobao\.idle\.local\.home|taobao\.idle\.user\.strategy\.(?:list|get)|idle\.user\.page\.my\.adapter|taobao\.idle\.item\.buy\.feeds|taobao\.idle\.awesome\.detail\.unit|taobao\.idlemtopsearch\.(?:search|search\.shade|item\.search\.activate|search\.activate\.(?:tablist|trendlist)|search\.discover)|taobao\.idle\.ai\.apps\.(?:buyer\.agent\.gray|abtest\.buyer\.assistant\.hit\.check)|taobao\.idlemessage\.(?:super\.top\.session\.query|session\.sync|profile\.notice\.list)|taobao\.idle\.publish\.button\.list)\/,requires-body=1,max-size=2097152,timeout=10,engine=jsc,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xianyu/XianyuPure.v9.js,script-update-interval=86400
+SOLHK-Xianyu-3 = type=http-response, pattern=^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.local\.nearby\.itemdetail\.enter\/1\.0, script-path=https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js, requires-body=true
+SOLHK-Xianyu-4 = type=http-response, pattern=^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.local\.flow\.plat\.section, script-path=https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js, requires-body=true
+
+[MITM]
+hostname = %APPEND% acs.m.goofish.com, g-acs.m.goofish.com, h5.m.goofish.com

@@ -1,0 +1,67 @@
+#!name=SOLHK 腾讯视频去广告整合版
+#!desc=新协议核心 + 旧版 vmind 广告接口与监测域名；保留 DRM（静态校验，未实机验证）
+#!author=Hey-sayiwanna, ZenMoFiShi, RuCu6, 可莉; SOLHK 配置整合
+#!category=SOLHK 去广告
+#!date=2026-12-26
+#!version=1.0
+#!arguments=tabbar:自动
+#!arguments-desc=tabbar：自动 / 好片 / 首页+会员+我的 / 全部（旧版本适用三栏）。
+# 原作者脚本仍从上游加载；未复制其 JS。
+# Core: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideoAdBlock.sgmodule
+# Other references: https://surge.qingr.moe/ ; https://github.com/zhiaon/surge-modules/tree/main/raw
+# 未合并 l.qq.com 整域拒绝、视频 CDN/推送域名或 HD 脚本；旧版请求原生重写与新版接口分离。
+
+[Rule]
+IP-CIDR,119.29.29.98/32,REJECT-NO-DROP,no-resolve,pre-matching
+AND,((IP-CIDR,61.181.203.226/32,no-resolve),(PROTOCOL,QUIC)),REJECT-NO-DROP,pre-matching
+AND,((IP-CIDR,113.108.28.233/32,no-resolve),(PROTOCOL,QUIC)),REJECT-NO-DROP,pre-matching
+AND,((DOMAIN,i.video.qq.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN,iacc.qq.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN,pbaccess.video.qq.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN,tpbaccess.video.qq.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN,config.ab.qq.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN,rdelivery.qq.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,l.qq.com,extended-matching),(NOT,((DOMAIN,fairplay.l.qq.com,extended-matching))),(PROTOCOL,QUIC)),REJECT-NO-DROP
+DOMAIN,iacc.stgw.qq.com,REJECT-NO-DROP
+DOMAIN,tacc.video.qq.com,REJECT-NO-DROP
+DOMAIN,v6-accvideo.wns.qq.com,REJECT-NO-DROP
+DOMAIN,accvideo.wns.qq.com,REJECT-NO-DROP
+DOMAIN,disp-qryapi.3g.qq.com,REJECT-NO-DROP
+DOMAIN,iacc.rec.qq.com,REJECT-NO-DROP
+DOMAIN,dp3.qq.com,REJECT-NO-DROP
+DOMAIN-SUFFIX,gdt.qq.com,REJECT-NO-DROP,pre-matching
+DOMAIN,pgdt.gtimg.cn,REJECT-NO-DROP,pre-matching
+DOMAIN,pgdt.ugdtimg.com,REJECT-NO-DROP,pre-matching
+DOMAIN,adsmind.gdtimg.com,REJECT-NO-DROP,pre-matching
+DOMAIN,adsmind.ugdtimg.com,REJECT-NO-DROP,pre-matching
+DOMAIN,qzs.gdtimg.com,REJECT-NO-DROP,pre-matching
+DOMAIN,wa.gtimg.com,REJECT-NO-DROP,pre-matching
+DOMAIN,ugd.gtimg.com,REJECT-NO-DROP,pre-matching
+DOMAIN,review.gdtimg.com,REJECT-NO-DROP,pre-matching
+DOMAIN,amsweb-cdn-gz-1258344696.file.myqcloud.com,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,tanx.com,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,reachmax.cn,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,miaozhen.com,REJECT-NO-DROP,pre-matching
+DOMAIN,otheve.beacon.qq.com,REJECT-NO-DROP,pre-matching
+DOMAIN-KEYWORD,trace.video.qq.com,REJECT-NO-DROP
+URL-REGEX,"^http:\/\/[\d\.:]*\/?(defaultts\.tc|vmind\.qqvideo\.tc|finderpdd\.video)\.qq\.com\/\w+",REJECT-NO-DROP,extended-matching
+URL-REGEX,"^http:\/\/apd-vlive\.apdcdn\.tc\.qq\.com\/vmind\.qqvideo\.tc\.qq\.com\/\w+",REJECT-NO-DROP,extended-matching
+URL-REGEX,"^http:\/\/apd-\w+\.v\.smtcdns\.com\/(defaultts|omts|vmind\.qqvideo)\.tc\.qq\.com\/\w+",REJECT-NO-DROP,extended-matching
+
+[Body Rewrite]
+http-request ^https?://vv\.video\.qq\.com/getvinfo &sppreviewtype=\d(.*)&spsrt=\d &sppreviewtype=0$1&spsrt=0
+
+[Map Local]
+^https?:\/\/(?!fairplay\.)[^\/]+\.l\.qq\.com\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/ossgw\.alicdn\.com\/creatives-assets\/ data-type=text data=" " status-code=404
+^https?:\/\/video-(?:mobile-tech|public)-1258344701\.shiply-cdn\.qq\.com\/reshub\/qqvideo\/(?:app_cold_launch_home_splash_|ams_immediate_wns\/) data-type=text data=" " status-code=404
+^https?:\/\/vv\.video\.qq\.com\/(diff|get)vmind data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+[Script]
+TxVideo-tRPC-Req = type=http-request,pattern=^https?:\/\/(?:i|t?pbaccess)\.video\.qq\.com\/(?:$|trpc\.[^?]*)(?:\?.*)?$,requires-body=1,binary-body-mode=1,max-size=524288,timeout=10,argument="tabbar={{{tabbar}}}",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideo/Txvideoad.surge.v1.35.js,script-update-interval=86400
+TxVideo-Binary-Resp = type=http-response,pattern=^https?:\/\/(?:i\.video\.qq\.com\/|(?:t?pbaccess)\.video\.qq\.com\/(?:$|trpc\.[^?]*)|iacc\.qq\.com\/|config\.ab\.qq\.com\/tab\/(?:GetTabRemoteConfig|GetTabToggle))(?:\?.*)?$,requires-body=1,binary-body-mode=1,max-size=2097152,timeout=10,argument="tabbar={{{tabbar}}}",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideo/Txvideoad.surge.v1.35.js,script-update-interval=86400
+TxVideo-RDelivery-Resp = type=http-response,pattern=^https:\/\/rdelivery\.qq\.com\/v1\/sdkconfig\/get(?:\?.*)?$,requires-body=1,max-size=262144,timeout=10,argument="tabbar={{{tabbar}}}",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideo/Txvideoad.surge.v1.35.js,script-update-interval=86400
+
+[MITM]
+hostname = %APPEND% -fairplay.l.qq.com, i.video.qq.com, pbaccess.video.qq.com, tpbaccess.video.qq.com, iacc.qq.com, config.ab.qq.com, rdelivery.qq.com, *.l.qq.com, ossgw.alicdn.com, video-mobile-tech-1258344701.shiply-cdn.qq.com, video-public-1258344701.shiply-cdn.qq.com, vv.video.qq.com
+h2 = true
